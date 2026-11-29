@@ -1,4 +1,4 @@
-# Nederlandse Isolatie Groep – website
+# Nederlandse Isolatiegroep – website
 
 Statische website van nederlandseisolatiegroep.nl. Geen build-stap, geen framework: losse HTML-bestanden met inline CSS en JavaScript.
 
@@ -23,7 +23,9 @@ Statische website van nederlandseisolatiegroep.nl. Geen build-stap, geen framewo
 - KvK: 42106969
 - Facebook: https://www.facebook.com/profile.php?id=61596782371164
 - Instagram: https://www.instagram.com/nederlandseisolatiegroep/
-- Footer: "© 2026 Nederlandse Isolatie Groep". De naam van de B.V. staat bewust nergens op de site.
+- Bedrijfsnaam: "Nederlandse Isolatiegroep" (Isolatiegroep altijd als één woord, nooit als twee losse woorden). In het logo staat "NEDERLANDSE" met daaronder "Isolatiegroep".
+- Footer: "© 2026 Nederlandse Isolatiegroep". De naam van de B.V. staat bewust nergens op de site.
+- Let op: `video/nig-5-stappen.mp4` toont nog de oude schrijfwijze met twee losse woorden in beeld (logo, ondertitels, busje). Bij een nieuwe versie de naam aanpassen, en de video een nieuwe bestandsnaam geven vanwege de cache.
 - Huisstijl: navy #0F2A47, blauw #1B75BB, lichtblauw #8EC8F2, achtergrond #EAF3FB.
 
 ## Formulieren

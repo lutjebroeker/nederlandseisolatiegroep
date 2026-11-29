@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gratis subsidiecheck | Nederlandse Isolatie Groep</title>
+<title>Gratis subsidiecheck | Nederlandse Isolatiegroep</title>
 <meta name="description" content="Ontdek in 1 minuut hoeveel ISDE-subsidie u kunt krijgen voor isolatie van uw woning. Gratis en vrijblijvend.">
 <!--
-  SUBSIDIECHECK — Nederlandse Isolatie Groep
+  SUBSIDIECHECK — Nederlandse Isolatiegroep
   ------------------------------------------------------------
   Zelfstandig bestand: geen cookies, geen tracking, geen externe scripts.
   Alleen bij de adresstap wordt postcode+huisnummer opgevraagd bij de
@@ -113,7 +113,7 @@
 <div class="nig" id="nig-check">
 
   <header class="nig-top">
-    <a class="nig-logo" href="/" aria-label="Nederlandse Isolatie Groep – home"><img src="/logo.svg" alt="Nederlandse Isolatie Groep" width="200" height="40" style="display:block;height:40px;width:auto"></a>
+    <a class="nig-logo" href="/" aria-label="Nederlandse Isolatiegroep – home"><img src="/logo.svg" alt="Nederlandse Isolatiegroep" width="200" height="40" style="display:block;height:40px;width:auto"></a>
     <a class="nig-toplink" href="tel:+31852501410">Bel ons</a>
   </header>
   <div class="nig-progress" aria-hidden="true"><span id="nig-bar"></span></div>
@@ -213,7 +213,7 @@
       <div class="nig-field"><label for="nig-tel">Telefoonnummer</label><input id="nig-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12345678"></div>
       <div class="nig-field"><label for="nig-mail">E-mailadres</label><input id="nig-mail" type="email" inputmode="email" autocomplete="email" placeholder="naam@voorbeeld.nl"></div>
       <label class="nig-consent"><input type="checkbox" id="nig-ok">
-        <span>Ik ga ermee akkoord dat Nederlandse Isolatie Groep contact met mij opneemt over mijn subsidiecheck. Zie onze <a href="/privacy" target="_blank">privacyverklaring</a>.</span></label>
+        <span>Ik ga ermee akkoord dat Nederlandse Isolatiegroep contact met mij opneemt over mijn subsidiecheck. Zie onze <a href="/privacy" target="_blank">privacyverklaring</a>.</span></label>
       <div class="nig-err" id="nig-c-err"></div>
       <button class="nig-btn" id="nig-send">Ontvang mijn gratis subsidieadvies</button>
       <ul class="nig-usps">
@@ -443,7 +443,7 @@
       finish();
     };
     if (!CONFIG.w3fKey) { viaMail(); return; }
-    var data = {access_key: CONFIG.w3fKey, subject: "Nieuwe aanvraag via de subsidiecheck", from_name: "Subsidiecheck Nederlandse Isolatie Groep", replyto: mail};
+    var data = {access_key: CONFIG.w3fKey, subject: "Nieuwe aanvraag via de subsidiecheck", from_name: "Subsidiecheck Nederlandse Isolatiegroep", replyto: mail};
     Object.keys(lead).forEach(function(k){ data[k] = lead[k]; });
     fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(data)})
       .then(function(r){ return r.json(); }).then(function(j){ if(!j || !j.success) throw new Error("mislukt"); finish(); })
