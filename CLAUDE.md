@@ -16,7 +16,7 @@ Statische website van nederlandseisolatiegroep.nl. Geen build-stap, geen framewo
 - Media: `img/` (6 foto's) en `img/isolatie/` (WebP-fotorijen op de 5 isolatiepagina's, 960×720, lazy loading; Unsplash/Pexels-licentie; bodem gebruikt voorlopig de vloerfoto's), `video/nig-5-stappen.mp4` (uitlegvideo met voice-over) en `video/poster.jpg`, `logo.svg`, `logo-icoon.svg`.
 - Favicon (ook voor het logo in Google): `favicon.ico` (48 px), `favicon-48.png`, `favicon-192.png`, `favicon-512.png` en `apple-touch-icon.png` in de hoofdmap. Alle pagina's en de subsidiecheck verwijzen in de `<head>` naar `/favicon.ico`, `/favicon-192.png` en `/apple-touch-icon.png`. Gebruik geen `data:`-URL als favicon; die ondersteunt Google niet.
 
-- SEO in de `<head>` van elke pagina: een eigen `<meta name="description">` (120–155 tekens) en een `<link rel="canonical">` naar het adres zonder `.html` op https://www.nederlandseisolatiegroep.nl (homepage `/`, subsidiecheck `/subsidiecheck`). Geef een nieuwe pagina ook allebei.
+- SEO in de `<head>` van elke pagina: een eigen `<meta name="description">` (120–155 tekens) en een `<link rel="canonical">` naar het adres zonder `.html` op https://www.nederlandseisolatiegroep.nl (homepage `/`, subsidiecheck `/subsidiecheck`). Geef een nieuwe pagina ook allebei. Zet een nieuwe pagina ook in `sitemap.xml`; `robots.txt` verwijst naar die sitemap.
 
 ## Vaste gegevens
 - Telefoon: op de site zichtbaar als 085 250 1410 (niet +31 85); de bel-links blijven `tel:+31852501410`. Bellen maandag t/m vrijdag 09:00–17:00.
@@ -36,6 +36,7 @@ Statische website van nederlandseisolatiegroep.nl. Geen build-stap, geen framewo
 - De Web3Forms-sleutel staat ingevuld (aangevraagd met info@nederlandseisolatiegroep.nl). Lukt versturen niet, dan opent als terugval het mailprogramma van de bezoeker. Pas je de sleutel aan, doe dat dan in alle 17 pagina's én in de subsidiecheck.
 
 ## Afspraken
+- Laat Daan eerst zien wat er verandert voordat iets live gaat.
 - Geen cookies, analytics, Meta Pixel of andere tracking toevoegen zonder overleg met Daan. Anders kloppen de cookie- en privacyverklaring niet meer.
 - Voeg je een externe dienst toe (zoals een formulierdienst of lettertypen), werk dan ook `privacy.html` bij.
 - Teksten: u-vorm, rustig en feitelijk. Geen besparingsbedragen of subsidiepercentages zonder bron.
