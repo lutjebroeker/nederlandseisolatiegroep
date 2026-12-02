@@ -38,3 +38,41 @@
   .bw-strip{overflow-x:auto}
   .dienstkaart:hover,.stapkaart:hover,.artikel:hover,.review-kaart:hover,.fotorij img:hover,img.foto:hover,.btn:hover,.bw-track img:hover{transform:none}
 }
+
+/* 5. Mobiel: kaarten om doorheen te swipen (alleen op smalle schermen; klasse door beweging.js) */
+@media (max-width:760px){
+  .m-swipe.m-swipe{display:flex!important;flex-wrap:nowrap!important;gap:14px!important;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    margin-left:-18px!important;margin-right:-18px!important;padding:4px 18px 10px!important;scroll-padding-left:18px;
+    width:auto!important;max-width:none!important;align-self:stretch!important;box-sizing:border-box;grid-template-columns:none!important;row-gap:0!important}
+  .m-swipe::-webkit-scrollbar{display:none}
+  .m-swipe > *{flex:0 0 84%!important;max-width:84%!important;min-width:0!important;scroll-snap-align:start;margin:0!important}
+  .m-swipe.m-plain > *{background:var(--tint,#EAF4FC);border-radius:12px;padding:24px 22px}
+  .m-swipe .artikel img{margin:0}
+  .m-swipe img{width:100%!important}
+  .m-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+  .m-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#C9D8E8;cursor:pointer;transition:width .25s ease,background-color .25s ease}
+  .m-dots button.is-on{width:22px;background:#1A73B8}
+  .m-hint{display:block;text-align:center;font-size:13px;color:#4A5B6C;margin-top:8px}
+  .sectie{padding-top:56px!important}
+}
+
+/* 6. Mobiel: compactere formulieren */
+@media (max-width:760px){
+  /* Aanvraagformulier: korte velden naast elkaar */
+  #aanvraagForm{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px!important}
+  #aanvraagForm > *{grid-column:1/-1}
+  #aanvraagForm .veld:has(#a-vn){grid-column:span 4}
+  #aanvraagForm .veld:has(#a-tv){grid-column:span 2}
+  #aanvraagForm .veld:has(#a-pc){grid-column:span 3}
+  #aanvraagForm .veld:has(#a-nr){grid-column:span 2}
+  #aanvraagForm .veld:has(#a-tx){grid-column:span 1}
+  #aanvraagForm .veld input{min-width:0;width:100%}
+  .form-kop{padding:22px 20px!important}
+  .review-kaart{padding:28px 22px!important}
+  .bel-blok{padding-left:22px!important}
+  /* Nieuwsbrief: ingeklapt tot je op de knop tikt (klasse door beweging.js) */
+  #nbForm.m-dicht > :not(:first-child):not(.m-nb-open){display:none!important}
+  .m-nb-open{display:none}
+  #nbForm.m-dicht .m-nb-open{display:flex}
+}
