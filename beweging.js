@@ -19,7 +19,7 @@
   if (!mq || !mq.matches) return;
   var bakken = [];
   function voeg(el, plain){ if (el && bakken.indexOf(el) < 0 && el.children.length > 1) { bakken.push(el); if (plain) el.classList.add('m-plain'); } }
-  document.querySelectorAll('.dienstkaart, .artikel, .review-kaart').forEach(function(k){ voeg(k.parentNode); });
+  document.querySelectorAll('.dienstkaart, .artikel').forEach(function(k){ voeg(k.parentNode); });
   document.querySelectorAll('.stappen5, .fotorij').forEach(function(el){ voeg(el); });
   // "Waarom"-blokken: raster van losse tekstblokken met een kopje
   document.querySelectorAll('.sectie div[style*="grid-template-columns"]').forEach(function(g){

@@ -69,8 +69,6 @@
   #aanvraagForm .veld:has(#a-tx){grid-column:span 1}
   #aanvraagForm .veld input{min-width:0;width:100%}
   .form-kop{padding:22px 20px!important}
-  .review-kaart{padding:28px 22px!important}
-  .bel-blok{padding-left:22px!important}
   /* Nieuwsbrief: ingeklapt tot je op de knop tikt (klasse door beweging.js) */
   #nbForm.m-dicht > :not(:first-child):not(.m-nb-open){display:none!important}
   .m-nb-open{display:none}
