@@ -133,7 +133,7 @@
 
     <!-- STAP 2: ervaring -->
     <section class="nig-step" data-step="ervaring">
-      <p class="nig-eyebrow">Stap 1 van 3</p>
+      <p class="nig-eyebrow">Stap 1 van 2</p>
       <h2>Heb je ervaring met verkoop?</h2>
       <div class="nig-options" data-single="ervaring">
         <button class="nig-opt" data-value="veel"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><span>Ja, veel ervaring<span class="nig-sub">Meer dan een jaar</span></span></button>
@@ -145,24 +145,12 @@
 
     <!-- STAP 3: beschikbaarheid -->
     <section class="nig-step" data-step="dagen">
-      <p class="nig-eyebrow">Stap 2 van 3</p>
+      <p class="nig-eyebrow">Stap 2 van 2</p>
       <h2>Hoeveel dagen per week kun je werken?</h2>
       <div class="nig-options" data-single="dagen">
         <button class="nig-opt" data-value="1-2"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3"/></svg>1 tot 2 dagen</button>
         <button class="nig-opt" data-value="3-4"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h3M12 14h3M7 17h3"/></svg>3 tot 4 dagen</button>
         <button class="nig-opt" data-value="fulltime"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h10M7 17h10"/></svg>Fulltime</button>
-      </div>
-      <button class="nig-back" data-back>← Terug</button>
-    </section>
-
-    <!-- STAP 4: leeftijd -->
-    <section class="nig-step" data-step="leeftijd">
-      <p class="nig-eyebrow">Stap 3 van 3</p>
-      <h2>Hoe oud ben je?</h2>
-      <div class="nig-options" data-single="leeftijd">
-        <button class="nig-opt" data-value="18-23">18 tot 23 jaar</button>
-        <button class="nig-opt" data-value="24-30">24 tot 30 jaar</button>
-        <button class="nig-opt" data-value="31+">31 jaar of ouder</button>
       </div>
       <button class="nig-back" data-back>← Terug</button>
     </section>
@@ -214,16 +202,15 @@
 
   var LABELS = {
     ervaring:{"veel":"Veel ervaring (meer dan een jaar)","beetje":"Een beetje (minder dan een jaar)","geen":"Geen, wil het leren"},
-    dagen:{"1-2":"1 tot 2 dagen","3-4":"3 tot 4 dagen","fulltime":"Fulltime"},
-    leeftijd:{"18-23":"18 tot 23 jaar","24-30":"24 tot 30 jaar","31+":"31 jaar of ouder"}
+    dagen:{"1-2":"1 tot 2 dagen","3-4":"3 tot 4 dagen","fulltime":"Fulltime"}
   };
 
   var params = new URLSearchParams(location.search);
-  var S = {ervaring:null, dagen:null, leeftijd:null,
+  var S = {ervaring:null, dagen:null,
     bron: params.get("bron") || params.get("utm_source") || "website", campagne: params.get("utm_campaign") || ""};
   var hist = [];
   var root = document.getElementById("nig-check");
-  var PROGRESS = {start:4, ervaring:25, dagen:50, leeftijd:72, contact:90, done:100};
+  var PROGRESS = {start:4, ervaring:30, dagen:60, contact:88, done:100};
 
   function $(id){return document.getElementById(id)}
   function show(step, push){
@@ -238,7 +225,7 @@
   });
   $("nig-start").addEventListener("click", function(){ show("ervaring"); });
 
-  var ORDER = {ervaring:"dagen", dagen:"leeftijd", leeftijd:"contact"};
+  var ORDER = {ervaring:"dagen", dagen:"contact"};
   root.querySelectorAll("[data-single]").forEach(function(group){
     var key = group.getAttribute("data-single");
     group.querySelectorAll(".nig-opt").forEach(function(btn){
@@ -265,7 +252,7 @@
       formulier: "Sollicitatiecheck",
       voornaam: fn, achternaam: ln, telefoon: tel, woonplaats: plaats, email: mail,
       functie: "Verkoper", ervaring: LABELS.ervaring[S.ervaring],
-      beschikbaarheid: LABELS.dagen[S.dagen], leeftijd: LABELS.leeftijd[S.leeftijd],
+      beschikbaarheid: LABELS.dagen[S.dagen],
       motivatie: why, bron: S.bron, campagne: S.campagne, datum: new Date().toISOString()
     };
     var btn=this; btn.disabled=true; btn.textContent="Versturen…";
