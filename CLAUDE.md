@@ -36,6 +36,7 @@ Statische website van nederlandseisolatiegroep.nl. Geen build-stap, geen framewo
 ## Formulieren
 - Aanvraagformulier (homepage en contact) en nieuwsbrief versturen via Web3Forms naar info@nederlandseisolatiegroep.nl. Zie `W3F_KEY` in het script onderaan elke pagina.
 - De subsidiecheck verstuurt ook via Web3Forms: `w3fKey` in `CONFIG` in `subsidiecheck/index.html`.
+- Daarnaast zet de subsidiecheck elke aanvraag in de Google Sheet 'NIG · Overzicht agents', tabblad Leads (daar volgt de agent Anouk de leads op). Dat gaat via een Apps Script-web-app van Aimon: `sheetUrl` en `sheetKey` in `CONFIG`. Het verzoek is `fetch` met `mode: "no-cors"` en `Content-Type: text/plain`, met velden sleutel, naam, telefoon, email, postcode, plaats, woningtype, bouwjaar, isoleren en bron (plus straat, gemeente, eigenaar en indicatie_isde). Lukt dat niet, dan gaat de mail via Web3Forms gewoon door. `sheetUrl` leeg = alleen de mail. Google staat hiervoor in `privacy.html`.
 - De Web3Forms-sleutel staat ingevuld (aangevraagd met info@nederlandseisolatiegroep.nl). Lukt versturen niet, dan opent als terugval het mailprogramma van de bezoeker. Pas je de sleutel aan, doe dat dan in alle 17 pagina's én in de subsidiecheck.
 
 ## Afspraken

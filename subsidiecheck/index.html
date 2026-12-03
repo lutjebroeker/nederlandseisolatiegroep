@@ -259,7 +259,11 @@
     // Web3Forms-toegangssleutel (dezelfde als in de andere formulieren van de site).
     // Leeg = het mailprogramma van de bezoeker opent met de aanvraag naar info@nederlandseisolatiegroep.nl.
     w3fKey: "5c99b1af-20d1-45bd-af0a-17dc6b9a5812",
-    whatsapp: "31685235975"
+    whatsapp: "31685235975",
+    // Elke aanvraag gaat ook naar de Google Sheet 'NIG · Overzicht agents', tabblad Leads
+    // (Apps Script-web-app). Leeg = alleen de mail via Web3Forms, zoals altijd.
+    sheetUrl: "",
+    sheetKey: "nig-f031e435f236b060"
   };
 
   /* ISDE 2026 (RVO), bedrag per m² bij één maatregel. Bij 2+ maatregelen x2. */
@@ -441,6 +445,22 @@
       bron: S.bron, campagne: S.campagne, datum: new Date().toISOString()
     };
     var btn=this; btn.disabled=true; btn.textContent="Versturen…";
+    // Ook naar de Google Sheet (tabblad Leads). Eén keer per bezoek; mislukt dit, dan gaat de mail gewoon door.
+    if (CONFIG.sheetUrl && !S.naarSheet) {
+      S.naarSheet = true;
+      try {
+        var pcTekst = lead.postcode ? String(lead.postcode).replace(/^(\d{4})([A-Z]{2})$/, "$1 $2") : "";
+        fetch(CONFIG.sheetUrl, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({
+          sleutel: CONFIG.sheetKey,
+          naam: fn + " " + ln, telefoon: tel, email: mail,
+          postcode: [pcTekst, lead.huisnummer, lead.toevoeging].filter(Boolean).join(" "),
+          plaats: lead.plaats || lead.gemeente || "",
+          woningtype: lead.woningtype, bouwjaar: lead.bouwjaar, isoleren: lead.maatregelen,
+          bron: [lead.bron, lead.campagne].filter(Boolean).join(" · "),
+          straat: lead.straat, gemeente: lead.gemeente, eigenaar: lead.eigenaar, indicatie_isde: lead.indicatie_isde
+        })}).catch(function(){});
+      } catch(e) {}
+    }
     var finish = function(){
       $("nig-done-title").textContent = "Bedankt, " + fn + "!";
       var rows = [["Woning", lead.woningtype], ["Bouwjaar", lead.bouwjaar], ["Maatregelen", lead.maatregelen]];
