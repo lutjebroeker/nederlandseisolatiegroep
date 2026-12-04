@@ -5,6 +5,7 @@ Statische website van nederlandseisolatiegroep.nl. Geen build-stap, geen framewo
 ## Live zetten
 - Elke push naar `main` gaat automatisch live via Vercel (project van Jelle, `lutjebroekers-projects`).
 - De repo is openbaar; daardoor worden pushes zonder goedkeuring gedeployed. Wordt de repo weer privé, dan moet Jelle elke deploy goedkeuren.
+- Eerst bekijken zonder live te gaan: zet de wijziging op de branch `voorbeeld` en push die (niet `main`). Vercel maakt dan een testversie op https://nederlandseisolatiegroep-git-voorbeeld-lutjebroekers-projects.vercel.app. Die is alleen te zien na inloggen bij Vercel ("Continue with GitHub", met het GitHub-account van de website). Formulieren versturen op dat testadres echt, dus daar niets invullen. Akkoord: `main` gelijkzetten met `voorbeeld` en `main` pushen.
 - `vercel.json`: `cleanUrls` staat aan (`/subsidie.html` is ook bereikbaar als `/subsidie`). Bestanden in `img/` en `video/` worden een jaar gecachet: vervang je een foto of video, geef hem dan een nieuwe bestandsnaam en pas de verwijzing aan.
 
 ## Structuur
