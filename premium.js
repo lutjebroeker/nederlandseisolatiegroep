@@ -215,6 +215,7 @@
     var chipRij = iu.querySelector('.iu-stappen');
     var stap = 0;
     var keuzeNaam = {};   // gekozen materiaal per onderdeel
+    var matKeuze = {}, drie = null;   // drie = het echte 3D-model, zodra dat geladen is
 
     var zetMateriaal = function(knop){
       var deel = knop.getAttribute('data-deel'), mat = knop.getAttribute('data-mat');
@@ -224,6 +225,8 @@
       var uitleg = knop.closest('.iu-mat').querySelector('.iu-mat-uitleg');
       if (uitleg) uitleg.textContent = knop.getAttribute('data-uitleg');
       keuzeNaam[deel] = knop.textContent.trim();
+      matKeuze[deel] = mat;
+      if (drie) drie.materiaal(deel, mat);
       var li = iu.querySelector('.iu-keuze li[data-deel="' + deel + '"] strong');
       if (li) li.textContent = keuzeNaam[deel];
     };
@@ -250,6 +253,7 @@
       segm.forEach(function(m, i){ m.classList.toggle('is-uit', i >= 5 - klaar); });
       if (status) status.textContent = STATUS[stap];
       if (volgTekst) volgTekst.textContent = KNOP[stap];
+      if (drie) drie.stap(stap);
       if (vorige) vorige.disabled = stap === 0;
       var c = chips[stap];
       if (c && chipRij) chipRij.scrollTo({left: c.parentNode.offsetLeft - (chipRij.clientWidth - c.parentNode.offsetWidth) / 2, behavior: RUSTIG ? 'auto' : 'smooth'});
@@ -272,7 +276,41 @@
     if (IO) new IntersectionObserver(function(es){ iu.classList.toggle('is-zicht', es[0].isIntersecting); }, {rootMargin: '80px 0px'}).observe(iu);
     else iu.classList.add('is-zicht');
 
-    /* met de muis kantelt het huis een beetje mee */
+    /* echt 3D-model dat u 360 graden rond kunt draaien (three.js, zelf gehost).
+       Wordt pas geladen als dit blok bijna in beeld is; lukt het niet, dan blijft de tekening staan. */
+    var zweef = iu.querySelector('.iu-zweef');
+    var webgl = (function(){
+      try {
+        var c = doc.createElement('canvas'), gl = window.WebGL2RenderingContext && c.getContext('webgl2');
+        if (gl && gl.getExtension('WEBGL_lose_context')) gl.getExtension('WEBGL_lose_context').loseContext();   // testcontext meteen opruimen
+        return !!gl;
+      }
+      catch (err) { return false; }
+    })();
+    if (zweef && webgl && 'noModule' in doc.createElement('script')) {
+      var houder3d = doc.createElement('div'); houder3d.className = 'iu-3d';
+      var hint = doc.createElement('div'); hint.className = 'iu-draaihint'; hint.setAttribute('aria-hidden', 'true');
+      hint.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>Sleep om het huis rond te draaien';
+      zweef.appendChild(houder3d); zweef.appendChild(hint);
+      window.NIG_IU = {
+        houder: houder3d, labels: labels, rustig: RUSTIG,
+        klaar: function(api){
+          drie = api; iu.classList.add('iu-is-3d');
+          Object.keys(matKeuze).forEach(function(d){ api.materiaal(d, matKeuze[d]); });
+          api.stap(stap);
+        },
+        kies: function(n){ if (n >= 1 && n <= 5) { gebruikt(); zet(n); } },
+        gedraaid: function(){ iu.classList.add('iu-gedraaid'); }
+      };
+      var laad3d = function(){
+        if (laad3d.gedaan) return; laad3d.gedaan = true;
+        var sc = doc.createElement('script'); sc.type = 'module'; sc.src = '/js/huis3d.js'; doc.head.appendChild(sc);
+      };
+      if (IO) { var lio = new IntersectionObserver(function(es){ if (es[0].isIntersecting) { laad3d(); lio.disconnect(); } }, {rootMargin: '700px 0px'}); lio.observe(iu); }
+      else laad3d();
+    }
+
+    /* met de muis kantelt het huis een beetje mee (alleen de tekening, niet het 3D-model) */
     var beeld = iu.querySelector('.iu-beeld'), drijf = iu.querySelector('.iu-drijf');
     if (MUIS && !RUSTIG && beeld && drijf) {
       beeld.addEventListener('pointermove', function(e){

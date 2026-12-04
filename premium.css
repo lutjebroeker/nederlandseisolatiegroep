@@ -223,6 +223,24 @@ html:not(.p-js) .iu-mat-blok + .iu-mat-blok{margin-top:10px}
 @keyframes iuRad{0%{opacity:0;transform:translateY(4px)}40%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
 .iu.is-zicht .iu-vlok{animation:iuVlok 12s linear infinite}
 @keyframes iuVlok{from{transform:translateY(0)}to{transform:translateY(660px)}}
+/* echt 3D-model (360 graden), over de tekening heen */
+.iu-3d{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none;transition:opacity .9s ease;touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent}
+.iu-3d.is-sleep{cursor:grabbing}
+.iu-3d canvas{display:block;width:100%!important;height:100%!important;outline:none}
+.iu-is-3d .iu-3d{opacity:1;pointer-events:auto}
+.iu-huis,.iu-fx{transition:opacity .9s ease}
+.iu-is-3d .iu-huis,.iu-is-3d .iu-fx{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.iu-is-3d .iu-drijf{transform:none!important}
+.iu-is-3d .iu-zweef{animation:none}
+.iu-draaihint{position:absolute;left:50%;bottom:8px;z-index:3;display:flex;align-items:center;gap:8px;white-space:nowrap;padding:8px 14px;border-radius:999px;
+  background:rgba(10,30,51,.78);border:1px solid rgba(255,255,255,.16);color:#fff;font:700 13px/1 'Space Grotesk',sans-serif;pointer-events:none;
+  transform:translateX(-50%);opacity:0;transition:opacity .5s ease}
+.iu-is-3d .iu-draaihint{opacity:1;animation:iuHintDraai 2.8s ease-in-out 1s infinite}
+.iu-is-3d.iu-gedraaid .iu-draaihint{opacity:0;animation:none}
+@keyframes iuHintDraai{0%,100%{transform:translateX(-50%)}50%{transform:translateX(calc(-50% + 6px))}}
+.iu-label{transition:opacity .25s ease}
+.iu-is-3d .iu-label.is-verborgen{opacity:0;pointer-events:none}
+
 /* genummerde aanwijspunten */
 .iu-label{position:absolute;z-index:2;display:flex;align-items:center;gap:6px;padding:0;border:0;background:none;cursor:pointer;transform:translate(-13px,-50%)}
 .iu-nr{position:relative;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 'Space Grotesk',sans-serif;background:#fff;color:var(--p-navy);
