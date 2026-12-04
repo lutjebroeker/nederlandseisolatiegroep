@@ -529,6 +529,47 @@
     }
   }
 
+  /* ---------- 12. Pop-up met onze kanalen (Facebook, Instagram, WhatsApp, YouTube) ----------
+     Verschijnt kort na binnenkomst, één keer per bezoek (sessionStorage, geen cookie). */
+  (function(){
+    var SLEUTEL = 'nig-kanalen-gezien';
+    try { if (sessionStorage.getItem(SLEUTEL)) return; } catch (err) {}
+    var KANALEN = [
+      {naam: 'Facebook', tekst: 'Volg ons op Facebook', url: 'https://www.facebook.com/profile.php?id=61596782371164', kleur: '#1877F2',
+       ico: '<path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10 4 10 6.7v1.8H7.5v3.3H10V21.7h4v-9.9h2.6l.4-3.3z" fill="#fff"/>'},
+      {naam: 'Instagram', tekst: 'Volg ons op Instagram', url: 'https://www.instagram.com/nederlandseisolatiegroep/', kleur: 'linear-gradient(45deg,#F9A825,#E1306C 50%,#833AB4)',
+       ico: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="#fff"/>'},
+      {naam: 'WhatsApp', tekst: 'App ons, 24/7', url: 'https://wa.me/31685235975', kleur: '#25D366',
+       ico: '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.3c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3 0 .6-.6.9-.5.3-1.6.6-3.5-.5a10 10 0 0 1-3.6-3.6c-1.1-1.9-.8-3-.5-3.5z" fill="#fff"/>'},
+      {naam: 'YouTube', tekst: 'Bekijk onze video\'s', url: 'https://www.youtube.com/@nederlandseisolatiegroep', kleur: '#FF0000',
+       ico: '<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"/>'}
+    ];
+    var toon = function(){
+      try { sessionStorage.setItem(SLEUTEL, '1'); } catch (err) {}
+      var terug = doc.activeElement;
+      var pop = doc.createElement('div');
+      pop.className = 'p-kanalen'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-labelledby', 'p-kanalen-kop');
+      pop.innerHTML = '<div class="p-kanalen-kaart"><button type="button" class="p-kanalen-sluit" aria-label="Sluiten">&times;</button>' +
+        '<p class="p-kanalen-label">Blijf op de hoogte</p><h2 id="p-kanalen-kop">Volg Nederlandse Isolatiegroep</h2>' +
+        '<p class="p-kanalen-tekst">Tips over isolatie en subsidie, en vragen stellen kan altijd via WhatsApp.</p><div class="p-kanalen-lijst">' +
+        KANALEN.map(function(k){
+          return '<a href="' + k.url + '" target="_blank" rel="noopener"><span class="p-kanalen-ico" style="background:' + k.kleur + '"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' + k.ico + '</svg></span><span><strong>' + k.naam + '</strong><small>' + k.tekst + '</small></span></a>';
+        }).join('') + '</div><button type="button" class="p-kanalen-later">Nee, bedankt</button></div>';
+      doc.body.appendChild(pop);
+      var sluit = function(){
+        pop.classList.add('is-weg'); doc.removeEventListener('keydown', toets);
+        setTimeout(function(){ if (pop.parentNode) pop.parentNode.removeChild(pop); }, RUSTIG ? 0 : 260);
+        if (terug && terug.focus) try { terug.focus({preventScroll: true}); } catch (err) {}
+      };
+      var toets = function(e){ if (e.key === 'Escape') sluit(); };
+      doc.addEventListener('keydown', toets);
+      pop.addEventListener('click', function(e){ if (e.target === pop || e.target.closest('.p-kanalen-sluit, .p-kanalen-later, a')) sluit(); });
+      requestAnimationFrame(function(){ pop.classList.add('is-in'); var b = pop.querySelector('.p-kanalen-sluit'); if (b) b.focus({preventScroll: true}); });
+    };
+    var plan = function(){ setTimeout(toon, 900); };
+    if (doc.prerendering) doc.addEventListener('prerenderingchange', plan, {once: true}); else plan();
+  })();
+
   /* ---------- 11. Volgende pagina alvast klaarzetten (Speculation Rules) ----------
      Wijst u een link aan (computer) of staat hij in beeld (mobiel), dan laadt de browser
      die pagina alvast op de achtergrond. Klikken opent hem dan direct. Alleen eigen pagina's. */
