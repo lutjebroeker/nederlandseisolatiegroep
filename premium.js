@@ -550,7 +550,7 @@
           '<span class="p-kanalen-naam">' + k.naam + '</span><span class="p-kanalen-ico" style="background:' + k.kleur + '">' + svg(k) + '</span></a></li>';
       }).join('') + '</ul>' +
       '<button type="button" class="p-kanalen-knop" aria-expanded="false" aria-controls="p-kanalen-lijst" aria-label="Volg ons: Facebook, Instagram, WhatsApp en YouTube">' +
-      '<svg class="p-kanalen-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>' +
+      KANALEN.map(function(k, i){ return '<span class="p-kanalen-wissel' + (i === 0 ? ' is-on' : '') + '" style="background:' + k.kleur + '">' + svg(k) + '</span>'; }).join('') +
       '<svg class="p-kanalen-dicht" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     doc.body.appendChild(w);
     var knop = w.querySelector('.p-kanalen-knop'), links = $$('a', w);
@@ -559,6 +559,12 @@
       links.forEach(function(a){ a.tabIndex = open ? 0 : -1; });
     };
     knop.addEventListener('click', function(){ zet(!w.classList.contains('is-open')); });
+    /* het knopje wisselt rustig tussen de vier kanalen */
+    var wissels = $$('.p-kanalen-wissel', w), nr = 0;
+    if (!RUSTIG && wissels.length > 1) setInterval(function(){
+      if (doc.hidden || w.classList.contains('is-open')) return;
+      wissels[nr].classList.remove('is-on'); nr = (nr + 1) % wissels.length; wissels[nr].classList.add('is-on');
+    }, 2600);
     doc.addEventListener('click', function(e){ if (!w.contains(e.target)) zet(false); });
     doc.addEventListener('keydown', function(e){ if (e.key === 'Escape' && w.classList.contains('is-open')) { zet(false); knop.focus(); } });
   })();
