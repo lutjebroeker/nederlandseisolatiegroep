@@ -529,11 +529,9 @@
     }
   }
 
-  /* ---------- 12. Pop-up met onze kanalen (Facebook, Instagram, WhatsApp, YouTube) ----------
-     Verschijnt kort na binnenkomst, één keer per bezoek (sessionStorage, geen cookie). */
+  /* ---------- 12. Klein knopje rechtsonder met onze kanalen (Facebook, Instagram, WhatsApp, YouTube) ----------
+     Tik erop en de vier kanalen schuiven omhoog. Geen pop-up, niets onthouden. */
   (function(){
-    var SLEUTEL = 'nig-kanalen-gezien';
-    try { if (sessionStorage.getItem(SLEUTEL)) return; } catch (err) {}
     var KANALEN = [
       {naam: 'Facebook', tekst: 'Volg ons op Facebook', url: 'https://www.facebook.com/profile.php?id=61596782371164', kleur: '#1877F2',
        ico: '<path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.3h-2.6C11.6 2.3 10 4 10 6.7v1.8H7.5v3.3H10V21.7h4v-9.9h2.6l.4-3.3z" fill="#fff"/>'},
@@ -544,30 +542,25 @@
       {naam: 'YouTube', tekst: 'Bekijk onze video\'s', url: 'https://www.youtube.com/@nederlandseisolatiegroep', kleur: '#FF0000',
        ico: '<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="#fff" stroke-width="2"/><path d="M10 9.2v5.6l4.8-2.8z" fill="#fff"/>'}
     ];
-    var toon = function(){
-      try { sessionStorage.setItem(SLEUTEL, '1'); } catch (err) {}
-      var terug = doc.activeElement;
-      var pop = doc.createElement('div');
-      pop.className = 'p-kanalen'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-labelledby', 'p-kanalen-kop');
-      pop.innerHTML = '<div class="p-kanalen-kaart"><button type="button" class="p-kanalen-sluit" aria-label="Sluiten">&times;</button>' +
-        '<p class="p-kanalen-label">Blijf op de hoogte</p><h2 id="p-kanalen-kop">Volg Nederlandse Isolatiegroep</h2>' +
-        '<p class="p-kanalen-tekst">Tips over isolatie en subsidie, en vragen stellen kan altijd via WhatsApp.</p><div class="p-kanalen-lijst">' +
-        KANALEN.map(function(k){
-          return '<a href="' + k.url + '" target="_blank" rel="noopener"><span class="p-kanalen-ico" style="background:' + k.kleur + '"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">' + k.ico + '</svg></span><span><strong>' + k.naam + '</strong><small>' + k.tekst + '</small></span></a>';
-        }).join('') + '</div><button type="button" class="p-kanalen-later">Nee, bedankt</button></div>';
-      doc.body.appendChild(pop);
-      var sluit = function(){
-        pop.classList.add('is-weg'); doc.removeEventListener('keydown', toets);
-        setTimeout(function(){ if (pop.parentNode) pop.parentNode.removeChild(pop); }, RUSTIG ? 0 : 260);
-        if (terug && terug.focus) try { terug.focus({preventScroll: true}); } catch (err) {}
-      };
-      var toets = function(e){ if (e.key === 'Escape') sluit(); };
-      doc.addEventListener('keydown', toets);
-      pop.addEventListener('click', function(e){ if (e.target === pop || e.target.closest('.p-kanalen-sluit, .p-kanalen-later, a')) sluit(); });
-      requestAnimationFrame(function(){ pop.classList.add('is-in'); var b = pop.querySelector('.p-kanalen-sluit'); if (b) b.focus({preventScroll: true}); });
+    var svg = function(k){ return '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">' + k.ico + '</svg>'; };
+    var w = doc.createElement('div');
+    w.className = 'p-kanalen';
+    w.innerHTML = '<ul class="p-kanalen-lijst" id="p-kanalen-lijst">' + KANALEN.map(function(k, i){
+        return '<li style="--i:' + (KANALEN.length - 1 - i) + '"><a href="' + k.url + '" target="_blank" rel="noopener" aria-label="' + k.naam + ': ' + k.tekst + '" tabindex="-1">' +
+          '<span class="p-kanalen-naam">' + k.naam + '</span><span class="p-kanalen-ico" style="background:' + k.kleur + '">' + svg(k) + '</span></a></li>';
+      }).join('') + '</ul>' +
+      '<button type="button" class="p-kanalen-knop" aria-expanded="false" aria-controls="p-kanalen-lijst" aria-label="Volg ons: Facebook, Instagram, WhatsApp en YouTube">' +
+      '<svg class="p-kanalen-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>' +
+      '<svg class="p-kanalen-dicht" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    doc.body.appendChild(w);
+    var knop = w.querySelector('.p-kanalen-knop'), links = $$('a', w);
+    var zet = function(open){
+      w.classList.toggle('is-open', open); knop.setAttribute('aria-expanded', open ? 'true' : 'false');
+      links.forEach(function(a){ a.tabIndex = open ? 0 : -1; });
     };
-    var plan = function(){ setTimeout(toon, 900); };
-    if (doc.prerendering) doc.addEventListener('prerenderingchange', plan, {once: true}); else plan();
+    knop.addEventListener('click', function(){ zet(!w.classList.contains('is-open')); });
+    doc.addEventListener('click', function(e){ if (!w.contains(e.target)) zet(false); });
+    doc.addEventListener('keydown', function(e){ if (e.key === 'Escape' && w.classList.contains('is-open')) { zet(false); knop.focus(); } });
   })();
 
   /* ---------- 11. Volgende pagina alvast klaarzetten (Speculation Rules) ----------

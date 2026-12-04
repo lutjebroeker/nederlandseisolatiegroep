@@ -572,21 +572,20 @@ footer a[aria-label="Instagram"]:hover,footer a[aria-label="Facebook"]:hover{bac
 /* rustiger regelafbreking in koppen en tekst */
 h1,h2,h3{text-wrap:balance}
 p,li,figcaption{text-wrap:pretty}
-/* pop-up met onze kanalen (Facebook, Instagram, WhatsApp, YouTube) */
-.p-kanalen{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;padding:18px;background:rgba(7,18,31,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s ease}
-.p-kanalen.is-in{opacity:1}
-.p-kanalen.is-weg{opacity:0}
-.p-kanalen-kaart{position:relative;width:min(420px,100%);background:#fff;color:#0F2A44;border-radius:22px;padding:28px 24px 18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:translateY(14px) scale(.97);transition:transform .35s cubic-bezier(.2,.75,.25,1)}
-.p-kanalen.is-in .p-kanalen-kaart{transform:none}
-.p-kanalen-sluit{position:absolute;top:10px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#EEF4FA;color:#0F2A44;font-size:24px;line-height:1;cursor:pointer}
-.p-kanalen-label{margin:0 0 6px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1A73B8}
-.p-kanalen-kaart h2{margin:0 44px 8px 0;font:700 24px/1.15 'Space Grotesk',sans-serif;letter-spacing:-.02em}
-.p-kanalen-tekst{margin:0 0 16px;font-size:15.5px;color:#4A5B6C}
-.p-kanalen-lijst{display:grid;gap:8px}
-.p-kanalen-lijst a{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid #DCE6F0;border-radius:14px;color:#0F2A44;text-decoration:none;transition:border-color .2s,background-color .2s}
-.p-kanalen-lijst a:hover,.p-kanalen-lijst a:focus-visible{border-color:#1A73B8;background:#F4F9FE}
-.p-kanalen-ico{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
-.p-kanalen-lijst strong{display:block;font:700 16px/1.2 'Space Grotesk',sans-serif}
-.p-kanalen-lijst small{display:block;font-size:13.5px;color:#4A5B6C}
-.p-kanalen-later{display:block;margin:12px auto 0;padding:8px 12px;border:0;background:none;color:#4A5B6C;font:600 14px 'DM Sans',sans-serif;text-decoration:underline;cursor:pointer}
-@media (prefers-reduced-motion: reduce){.p-kanalen,.p-kanalen-kaart{transition:none}}
+/* klein knopje rechtsonder met onze kanalen (Facebook, Instagram, WhatsApp, YouTube) */
+.p-kanalen{position:fixed;right:20px;bottom:20px;z-index:990;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.p-kanalen-knop{pointer-events:auto;width:56px;height:56px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:#0F2A44;color:#F4BE3F;box-shadow:0 12px 28px -10px rgba(15,42,68,.7),0 0 0 3px rgba(255,255,255,.9);transition:transform .25s ease}
+.p-kanalen-knop:hover{transform:scale(1.06)}
+.p-kanalen-knop:focus-visible{outline:3px solid #8CC8F2;outline-offset:3px}
+.p-kanalen-knop svg{grid-area:1/1;transition:opacity .2s,transform .3s}
+.p-kanalen-dicht{opacity:0;transform:rotate(-90deg)}
+.p-kanalen.is-open .p-kanalen-open{opacity:0;transform:rotate(90deg)}
+.p-kanalen.is-open .p-kanalen-dicht{opacity:1;transform:none}
+.p-kanalen-lijst{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.p-kanalen-lijst li{opacity:0;transform:translateY(12px) scale(.9);transition:opacity .2s ease,transform .25s cubic-bezier(.2,.75,.25,1);transition-delay:calc(var(--i) * 35ms)}
+.p-kanalen.is-open .p-kanalen-lijst li{opacity:1;transform:none;pointer-events:auto}
+.p-kanalen-lijst a{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:4px}
+.p-kanalen-ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 22px -10px rgba(0,0,0,.55)}
+.p-kanalen-naam{padding:6px 11px;border-radius:999px;background:#fff;color:#0F2A44;font:700 14px/1 'Space Grotesk',sans-serif;box-shadow:0 8px 20px -10px rgba(15,42,68,.5)}
+@media (max-width:768px){.p-kanalen{right:14px;bottom:84px}.p-kanalen-knop{width:52px;height:52px}}
+@media (prefers-reduced-motion: reduce){.p-kanalen-lijst li,.p-kanalen-knop,.p-kanalen-knop svg{transition:none}}
