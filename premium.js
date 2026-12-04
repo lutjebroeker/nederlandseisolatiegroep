@@ -166,7 +166,7 @@
         if (i === nu) return;
         var oud = slides[nu];
         oud.classList.remove('is-on'); oud.classList.add('is-uit');
-        setTimeout(function(){ oud.classList.remove('is-uit'); }, 1500);
+        setTimeout(function(){ oud.classList.remove('is-uit'); }, 1000);
         slides[i].classList.add('is-on');
         knoppen[nu].classList.remove('is-on'); knoppen[nu].removeAttribute('aria-current');
         knoppen[i].classList.add('is-on'); knoppen[i].setAttribute('aria-current', 'true');
@@ -177,7 +177,7 @@
         var i = (nu + 1) % slides.length;
         if (klaar(slides[i])) ga(i);
       };
-      var start = function(){ if (RUSTIG) return; clearInterval(klok); klok = setInterval(volgende, 6000); };
+      var start = function(){ if (RUSTIG) return; clearInterval(klok); klok = setInterval(volgende, 3500); };
       start();
       if (IO) new IntersectionObserver(function(es){ inBeeld = es[0].isIntersecting; }).observe(hero);
 
@@ -421,7 +421,7 @@
         } else if (rust > 0) {
           rust -= dt;
         } else if (!RUSTIG && !boven && inBeeldFr && !doc.hidden) {
-          hoek -= dt * 0.0075;
+          hoek -= dt * 0.013;
         }
         teken();
       }

@@ -106,7 +106,7 @@ html{scroll-padding-top:84px}
 .p-hero.is-muis .p-scene{transition:transform .25s ease-out}
 .p-frame{position:relative;aspect-ratio:5/4;border-radius:24px;overflow:hidden;background:#123A62;transform:translateZ(0);
   box-shadow:0 50px 90px -40px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.10)}
-.p-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;
+.p-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;
   animation:pKenBurns 14s ease-in-out infinite alternate;animation-play-state:paused}
 .p-slide.is-on{opacity:1}
 /* swipen: de foto schuift mee met vinger of muis */
