@@ -61,7 +61,7 @@
   var SELECTOR = [
     '.sectie h2', '.sectietitel', '.dienstkaart', '.stapkaart', '.artikel', '.review-kaart',
     '.fotorij img', 'img.foto', '.zijkaart', '.direct', '.cta', '.dn-item', '.stappen5 > *',
-    '.bw-strip', '.sectie video', '#aanvraag .wrap > *', '.p-card', '.p-huis-info', '.p-band'
+    '.bw-strip', '.sectie video', '#aanvraag .wrap > *', '.p-card', '.iu', '.fr', '.p-band'
   ].join(',');
 
   var hoogte = window.innerHeight || 800;

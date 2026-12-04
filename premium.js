@@ -203,68 +203,206 @@
     tellers.forEach(function(t){ if (t.firstChild && t.firstChild.nodeType === 3) t.firstChild.nodeValue = '0'; telIO.observe(t); });
   }
 
-  /* ---------- 9. Interactief 3D-huis ---------- */
-  var huis = doc.querySelector('.p-huis');
-  if (huis) {
-    var sectie = huis.closest('section') || huis.parentNode;
-    var tabs = $$('.p-tab', sectie), panelen = $$('.p-info', sectie), hots = $$('.h-hot', huis);
-    var volgorde = tabs.map(function(t){ return t.getAttribute('data-part'); });
-    var balkje = sectie.querySelector('.p-tourbalk span');
-    var gekozen = false, tourUit = RUSTIG, stap = 0, geopend = false;
+  /* ---------- 9. Isolatie uitgelegd: stap voor stap door het doorgesneden huis ---------- */
+  var iu = doc.querySelector('.iu');
+  if (iu) {
+    var DELEN = ['dak', 'muren', 'glas', 'vloer', 'bodem'];
+    var KNOP = ['Isoleer het dak', 'Isoleer de spouwmuur', 'Plaats isolatieglas', 'Isoleer de vloer', 'Isoleer de bodem', 'Bekijk het resultaat', 'Opnieuw bekijken'];
+    var STATUS = ['Warmte lekt weg', '1 van 5 geïsoleerd', '2 van 5 geïsoleerd', '3 van 5 geïsoleerd', '4 van 5 geïsoleerd', 'Alles geïsoleerd', 'De warmte blijft binnen'];
+    var chips = $$('.iu-stap', iu), panelen = $$('.iu-paneel', iu), labels = $$('.iu-label', iu), segm = $$('.iu-meter-balk i', iu), matBlok = $$('.iu-mat-blok', iu);
+    var vorige = iu.querySelector('.iu-vorige'), volgende = iu.querySelector('.iu-volgende');
+    var volgTekst = iu.querySelector('.iu-volgende-tekst'), status = iu.querySelector('.iu-status-tekst');
+    var chipRij = iu.querySelector('.iu-stappen');
+    var stap = 0;
+    var keuzeNaam = {};   // gekozen materiaal per onderdeel
 
-    var kies = function(deel){
-      huis.setAttribute('data-actief', deel);
-      tabs.forEach(function(t){ t.setAttribute('aria-pressed', String(t.getAttribute('data-part') === deel)); });
-      panelen.forEach(function(p){ p.classList.toggle('is-on', p.getAttribute('data-part') === deel); });
-      hots.forEach(function(h){ h.classList.toggle('is-on', h.getAttribute('data-part') === deel); });
+    var zetMateriaal = function(knop){
+      var deel = knop.getAttribute('data-deel'), mat = knop.getAttribute('data-mat');
+      $$('.iu-mat-knop[data-deel="' + deel + '"]', iu).forEach(function(k){ k.setAttribute('aria-pressed', String(k === knop)); });
+      if (deel === 'glas') { iu.classList.toggle('glas-triple', mat === 'triple'); }
+      else { iu.style.setProperty('--iu-mat-' + deel, 'url(#' + mat + ')'); }
+      var uitleg = knop.closest('.iu-mat').querySelector('.iu-mat-uitleg');
+      if (uitleg) uitleg.textContent = knop.getAttribute('data-uitleg');
+      keuzeNaam[deel] = knop.textContent.trim();
+      var li = iu.querySelector('.iu-keuze li[data-deel="' + deel + '"] strong');
+      if (li) li.textContent = keuzeNaam[deel];
     };
-    var stopTour = function(){ tourUit = true; sectie.classList.add('is-tour-uit'); if (balkje) balkje.classList.remove('is-loop'); };
-    var loop = function(){ if (!balkje || tourUit) return; balkje.classList.remove('is-loop'); void balkje.offsetWidth; balkje.classList.add('is-loop'); };
-    if (balkje) balkje.addEventListener('animationend', function(){
-      if (tourUit) return;
-      stap++;
-      if (stap >= volgorde.length) { stopTour(); kies(volgorde[0]); return; }
-      kies(volgorde[stap]); loop();
-    });
-    if (tourUit) sectie.classList.add('is-tour-uit');
+    $$('.iu-mat-knop[aria-pressed="true"]', iu).forEach(zetMateriaal);
 
-    var doorGebruiker = function(deel){ gekozen = true; stopTour(); kies(deel); };
-    tabs.forEach(function(t){ t.addEventListener('click', function(){ doorGebruiker(t.getAttribute('data-part')); }); });
-    huis.addEventListener('click', function(e){
-      var d = e.target.closest ? e.target.closest('[data-part]') : null;
-      if (d && huis.contains(d)) doorGebruiker(d.getAttribute('data-part'));
-    });
-    var grid = sectie.querySelector('.p-huis-grid') || sectie;
-    grid.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') sectie.classList.add('is-pauze'); });
-    grid.addEventListener('pointerleave', function(){ sectie.classList.remove('is-pauze'); });
-    sectie.addEventListener('focusin', function(){ stopTour(); });
-
-    var openen = function(){
-      if (geopend) return;
-      geopend = true;
-      huis.classList.add('is-open');
-      setTimeout(function(){
-        if (!gekozen) kies(volgorde[0] || 'dak');
-        setTimeout(loop, 300);
-      }, RUSTIG ? 0 : 1500);
-    };
-    if (IO) {
-      new IntersectionObserver(function(es){
-        var e = es[0];
-        huis.classList.toggle('is-zicht', e.isIntersecting);
-        sectie.classList.toggle('is-weg', !e.isIntersecting);
-        if (e.isIntersecting && e.intersectionRatio >= 0.3) openen();
-      }, {threshold: [0, 0.3, 0.6]}).observe(huis);
-    } else { openen(); huis.classList.add('is-zicht'); }
-
-    /* labels precies passend maken zodra het lettertype geladen is */
-    var pasLabels = function(){
-      $$('.h-hot-label', huis).forEach(function(g){
-        var t = g.querySelector('text'), r = g.querySelector('rect');
-        try { var w = t.getComputedTextLength(); if (w > 0) r.setAttribute('width', Math.round(w + 24)); } catch (err) {}
+    var zet = function(n){
+      stap = (n + 7) % 7;
+      var klaar = Math.min(stap, 5);
+      iu.setAttribute('data-stap', stap);
+      iu.style.setProperty('--iu-niveau', klaar);
+      DELEN.forEach(function(d, i){ iu.classList.toggle('iso-' + d, i < klaar); });
+      chips.forEach(function(c, i){
+        c.classList.toggle('is-on', i === stap);
+        c.classList.toggle('is-klaar', i > 0 && i <= 5 && i < stap);
+        if (i === stap) c.setAttribute('aria-current', 'step'); else c.removeAttribute('aria-current');
       });
+      panelen.forEach(function(p, i){ p.classList.toggle('is-on', i === stap); });
+      matBlok.forEach(function(m){ m.classList.toggle('is-on', +m.getAttribute('data-stap') === stap); });
+      labels.forEach(function(l){
+        var i = +l.getAttribute('data-stap');
+        l.classList.toggle('is-on', i === stap);
+        l.classList.toggle('is-klaar', i <= klaar && i !== stap);
+      });
+      segm.forEach(function(m, i){ m.classList.toggle('is-uit', i >= 5 - klaar); });
+      if (status) status.textContent = STATUS[stap];
+      if (volgTekst) volgTekst.textContent = KNOP[stap];
+      if (vorige) vorige.disabled = stap === 0;
+      var c = chips[stap];
+      if (c && chipRij) chipRij.scrollTo({left: c.parentNode.offsetLeft - (chipRij.clientWidth - c.parentNode.offsetWidth) / 2, behavior: RUSTIG ? 'auto' : 'smooth'});
     };
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(pasLabels); else setTimeout(pasLabels, 800);
+    /* op de telefoon: na een tik blijft het huis in beeld, zodat u ziet wat er verandert */
+    var beeldIu = iu.querySelector('.iu-beeld');
+    var inBeeld = function(){
+      if (!beeldIu || window.innerWidth > 760) return;
+      var r = beeldIu.getBoundingClientRect(), kop = 76;
+      if (r.top < kop - 10 || r.bottom > window.innerHeight - 80) window.scrollBy({top: r.top - kop, behavior: RUSTIG ? 'auto' : 'smooth'});
+    };
+    var gebruikt = function(){ iu.classList.add('is-gebruikt'); setTimeout(inBeeld, 30); };
+    if (volgende) volgende.addEventListener('click', function(){ gebruikt(); zet(stap + 1); });
+    if (vorige) vorige.addEventListener('click', function(){ gebruikt(); if (stap > 0) zet(stap - 1); });
+    chips.forEach(function(c){ c.addEventListener('click', function(){ gebruikt(); zet(+c.getAttribute('data-stap')); }); });
+    labels.forEach(function(l){ l.addEventListener('click', function(){ gebruikt(); zet(+l.getAttribute('data-stap')); }); });
+    $$('.iu-mat-knop', iu).forEach(function(k){ k.addEventListener('click', function(){ gebruikt(); zetMateriaal(k); }); });
+    zet(0);
+
+    if (IO) new IntersectionObserver(function(es){ iu.classList.toggle('is-zicht', es[0].isIntersecting); }, {rootMargin: '80px 0px'}).observe(iu);
+    else iu.classList.add('is-zicht');
+
+    /* met de muis kantelt het huis een beetje mee */
+    var beeld = iu.querySelector('.iu-beeld'), drijf = iu.querySelector('.iu-drijf');
+    if (MUIS && !RUSTIG && beeld && drijf) {
+      beeld.addEventListener('pointermove', function(e){
+        var r = beeld.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        drijf.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
+        drijf.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+        beeld.classList.add('is-muis');
+      });
+      beeld.addEventListener('pointerleave', function(){
+        beeld.classList.remove('is-muis');
+        drijf.style.setProperty('--ry', '0deg'); drijf.style.setProperty('--rx', '0deg');
+      });
+    }
+  }
+
+  /* ---------- 10. 3D-fotoring: draaien met vinger of muis, tik voor groot ---------- */
+  var fr = doc.querySelector('.fr');
+  if (fr) {
+    var ring = fr.querySelector('.fr-ring'), kaarten = $$('.fr-kaart', fr), N = kaarten.length, STAP = 360 / N;
+    var sectieFr = fr.closest('section') || fr.parentNode;
+    var naamKnop = sectieFr.querySelector('.fr-naam');
+    var groot = sectieFr.querySelector('.fr-groot'), grootImg = groot && groot.querySelector('img'), grootTxt = groot && groot.querySelector('figcaption');
+    var hoek = 0, snelheid = 0, doel = null, sleep = null, rust = 0, inBeeldFr = true, boven = false, laatste = -1, tVorig = 0;
+    var breedte = function(){ return kaarten[0].getBoundingClientRect().width || 200; };
+    var voorste = function(){ return ((Math.round(-hoek / STAP) % N) + N) % N; };
+    var teken = function(){
+      ring.style.setProperty('--hoek', hoek.toFixed(3) + 'deg');
+      var v = voorste();
+      if (v !== laatste) {
+        laatste = v;
+        if (naamKnop) naamKnop.textContent = kaarten[v].getAttribute('data-naam');
+      }
+    };
+    var naarKaart = function(i){ doel = -i * STAP; var d = doel - hoek; d = ((d + 180) % 360 + 360) % 360 - 180; doel = hoek + d; rust = 2600; };
+    var loopFr = function(t){
+      var dt = Math.min(48, t - (tVorig || t)); tVorig = t;
+      if (!sleep) {
+        if (doel !== null) {
+          var d = doel - hoek; hoek += d * Math.min(1, dt * 0.009);
+          if (Math.abs(d) < 0.05) { hoek = doel; doel = null; }
+        } else if (Math.abs(snelheid) > 0.002) {
+          hoek += snelheid * dt; snelheid *= Math.pow(0.94, dt / 16);
+          if (Math.abs(snelheid) <= 0.002) naarKaart(voorste());
+        } else if (rust > 0) {
+          rust -= dt;
+        } else if (!RUSTIG && !boven && inBeeldFr && !doc.hidden) {
+          hoek -= dt * 0.0075;
+        }
+        teken();
+      }
+      requestAnimationFrame(loopFr);
+    };
+    requestAnimationFrame(loopFr);
+    if (IO) new IntersectionObserver(function(es){ inBeeldFr = es[0].isIntersecting; }).observe(fr);
+
+    /* slepen en swipen */
+    fr.addEventListener('pointerdown', function(e){
+      if (e.button !== 0) return;
+      sleep = {x: e.clientX, y: e.clientY, hoek: hoek, t: performance.now(), vx: 0, lx: e.clientX, lt: performance.now(), bewogen: false, id: e.pointerId, doelKaart: e.target.closest('.fr-kaart')};
+      doel = null; snelheid = 0;
+    });
+    fr.addEventListener('pointermove', function(e){
+      if (!sleep || e.pointerId !== sleep.id) return;
+      var dx = e.clientX - sleep.x;
+      if (!sleep.bewogen && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - sleep.y)) {
+        sleep.bewogen = true; fr.classList.add('is-sleep');
+        try { fr.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      if (!sleep.bewogen) return;
+      var perPx = STAP / (breedte() * 1.1);
+      hoek = sleep.hoek + dx * perPx;
+      var nu = performance.now(), ddt = nu - sleep.lt;
+      if (ddt > 0) { sleep.vx = (e.clientX - sleep.lx) * perPx / ddt; sleep.lx = e.clientX; sleep.lt = nu; }
+      teken();
+    });
+    var los = function(e){
+      if (!sleep || (e && e.pointerId !== sleep.id)) return;
+      var s0 = sleep; sleep = null; fr.classList.remove('is-sleep');
+      rust = 2600;
+      if (s0.bewogen) { snelheid = Math.max(-0.6, Math.min(0.6, s0.vx)); if (Math.abs(snelheid) <= 0.002) naarKaart(voorste()); }
+      else if (s0.doelKaart && e && e.type === 'pointerup') { var i = kaarten.indexOf(s0.doelKaart); if (i === voorste()) open(i); else naarKaart(i); }
+    };
+    fr.addEventListener('pointerup', los);
+    fr.addEventListener('pointercancel', los);
+    fr.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') boven = true; });
+    fr.addEventListener('pointerleave', function(){ boven = false; });
+    var links = sectieFr.querySelector('.fr-links'), rechts = sectieFr.querySelector('.fr-rechts');
+    if (links) links.addEventListener('click', function(){ naarKaart((voorste() - 1 + N) % N); });
+    if (rechts) rechts.addEventListener('click', function(){ naarKaart((voorste() + 1) % N); });
+    if (naamKnop) naamKnop.addEventListener('click', function(){ open(voorste()); });
+
+    /* foto groot bekijken */
+    var nuGroot = 0, terugFocus = null;
+    var toon = function(i){
+      nuGroot = (i + N) % N;
+      var img = kaarten[nuGroot].querySelector('img');
+      grootImg.src = img.currentSrc || img.src; grootImg.alt = img.alt;
+      grootTxt.textContent = kaarten[nuGroot].getAttribute('data-naam');
+    };
+    var open = function(i){
+      if (!groot) return;
+      terugFocus = doc.activeElement; toon(i);
+      groot.hidden = false; root.style.overflow = 'hidden';
+      var sl = groot.querySelector('.fr-sluit'); if (sl) sl.focus();
+    };
+    var sluit = function(){
+      groot.hidden = true; root.style.overflow = '';
+      naarKaart(nuGroot);
+      if (terugFocus && terugFocus.focus) terugFocus.focus();
+    };
+    if (groot) {
+      groot.querySelector('.fr-sluit').addEventListener('click', sluit);
+      groot.querySelector('.fr-groot-links').addEventListener('click', function(){ toon(nuGroot - 1); });
+      groot.querySelector('.fr-groot-rechts').addEventListener('click', function(){ toon(nuGroot + 1); });
+      groot.addEventListener('click', function(e){ if (e.target === groot) sluit(); });
+      doc.addEventListener('keydown', function(e){
+        if (groot.hidden) return;
+        if (e.key === 'Escape') sluit();
+        else if (e.key === 'ArrowLeft') toon(nuGroot - 1);
+        else if (e.key === 'ArrowRight') toon(nuGroot + 1);
+      });
+      var gx = null;
+      groot.addEventListener('pointerdown', function(e){ gx = e.clientX; });
+      groot.addEventListener('pointerup', function(e){
+        if (gx === null) return;
+        var dx = e.clientX - gx; gx = null;
+        if (Math.abs(dx) > 50) toon(nuGroot + (dx < 0 ? 1 : -1));
+      });
+    }
   }
 
   plan();
