@@ -126,33 +126,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--groen-t);outline-of
   footer{margin-top:64px!important}
 }
 
-/* ---------- Direct naar: uitklapbare kopjes ---------- */
-.dn-lijst{flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px}
-.dn-item{background:#fff;border:1.5px solid var(--lijn);border-radius:10px;overflow:hidden}
-.dn-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:var(--zwart)}
-.dn-item summary::-webkit-details-marker{display:none}
-.dn-item summary:hover{color:var(--groen)}
-.dn-item summary:focus-visible{outline:3px solid var(--groen-t);outline-offset:-3px}
-.dn-pijl{flex:none;width:34px;height:34px;border-radius:50%;background:var(--groen-l);display:flex;align-items:center;justify-content:center;transition:transform .2s}
-.dn-item[open] .dn-pijl{transform:rotate(180deg)}
-.dn-tekst{padding:0 22px 22px;display:flex;flex-direction:column;gap:14px}
-.dn-tekst p{margin:0;font-size:18px;color:#33475B}
-.dn-tekst > a{align-self:flex-start;font-weight:700;color:var(--groen);text-decoration:none;font-family:'Space Grotesk',sans-serif}
-.dn-tekst > a:hover{color:var(--groen-d)}
-.dn-top{border:2px solid var(--groen);border-bottom-width:6px;box-shadow:0 14px 30px -20px rgba(26,115,184,.6)}
-.dn-top summary{font-size:26px;padding:22px}
-.dn-badge{display:inline-block;margin-left:10px;vertical-align:middle;background:var(--groen);color:#fff;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em;padding:4px 10px;border-radius:99px}
-.dn-punten{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:17px}
-@media (max-width:860px){
-  .dn-lijst{flex-basis:100%}
-  .dn-item summary{font-size:19px;padding:16px 18px}
-  .dn-top summary{font-size:22px}
-  .dn-tekst{padding:0 18px 18px}
-  .dn-tekst p{font-size:16px}
-  .dn-badge{margin:6px 0 0;display:table}
-}
 </style>
+<script>document.documentElement.classList.add('p-js')</script>
 <link rel="stylesheet" href="/beweging.css">
+<link rel="stylesheet" href="/premium.css">
+<script src="/premium.js" defer></script>
 <script src="/beweging.js" defer></script>
 </head>
 <body>
@@ -225,106 +203,171 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--groen-t);outline-of
 </nav>
 
 <main>
-<!-- 4. Hero -->
-<section id="top">
-<div style="max-width:1260px;margin:0 auto;padding:36px 12px 0">
-<div class="hero-foto" style="height:clamp(360px,42vw,540px);border-radius:12px;background:#CFE2F3;position:relative;overflow:hidden">
-<img src="img/hero-adviesgesprek.jpg" alt="Adviseur van Nederlandse Isolatiegroep in gesprek met een stel aan de eettafel" style="width:100%;height:100%;object-fit:cover;object-position:60% 30%;display:block">
-</div>
-<div class="hero-kaart" style="position:relative;margin:clamp(-300px,-20vw,-160px) 0 0 clamp(0px,3vw,40px);max-width:600px;background:#fff;border-radius:12px;padding:clamp(28px,4vw,48px);box-shadow:0 16px 40px -18px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:18px">
-<svg width="64" height="57" viewBox="0 0 72 64" fill="none" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round" stroke-width="6.5"><path d="M6 32 L36 7 L66 32" stroke="#0F2A44"/><path d="M15 44 L36 26.5 L57 44" stroke="#1A73B8"/><path d="M24 56 L36 46 L48 56" stroke="#8CC8F2"/></g></svg>
-<h1 style="margin:0;font-size:clamp(40px,5.4vw,72px);line-height:1">Start met besparen</h1>
-<p style="margin:0;font-size:clamp(18px,1.8vw,22px);color:#33475B">Een warmer huis en een lagere energierekening beginnen bij goede isolatie. Onze adviseur komt gratis bij u thuis, kijkt eerlijk wat uw woning nodig heeft en zoekt uit op welke subsidie u recht heeft.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px"><a href="contact.html" class="btn btn-groen" style="width:auto">Adviesgesprek aanvragen</a><a href="/subsidiecheck?bron=homepage" class="btn btn-rand" style="width:auto">Doe de gratis subsidiecheck →</a></div>
-</div>
-</div>
-</section>
-
-<!-- 5. Direct naar -->
-<section>
-<div class="wrap" style="padding-top:64px">
-<div class="direct" style="background:var(--grijs);border-radius:12px;padding:44px clamp(24px,4vw,56px);display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start">
-<h2 style="margin:0;font-size:36px;flex:0 0 220px">Direct naar</h2>
-<div class="dn-lijst">
-
-<details class="dn-item dn-top">
-<summary><span>Dakisolatie<span class="dn-badge">Meeste rendement</span></span><span class="dn-pijl" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9 L12 15 L18 9" stroke="#1A73B8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-<div class="dn-tekst">
-<p>Warme lucht stijgt op. Bij een ongeïsoleerd dak verdwijnt daardoor een groot deel van de warmte via de bovenkant van uw huis. Daarom levert dakisolatie vaak het meeste op. Wij isoleren schuine en platte daken en, waar dat slimmer is, de zoldervloer. Het resultaat: een warm huis in de winter, een koele zolder in de zomer en een zolder die u echt kunt gebruiken.</p>
-<ul class="dn-punten">
-<li class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Via het dak verdwijnt de meeste warmte</li>
-<li class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Merkbaar warmer huis en een lagere stookrekening</li>
-<li class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>In de zomer een koelere zolder</li>
+<!-- 4. Hero (3D, met wisselende foto's) -->
+<section id="top" class="p-hero">
+<div class="p-hero-bg" aria-hidden="true"><span class="p-blob p-b1"></span><span class="p-blob p-b2"></span><span class="p-blob p-b3"></span><span class="p-grid3d"><i></i></span><span class="p-cursorlicht"></span></div>
+<div class="wrap p-hero-in">
+<div class="p-hero-tekst">
+<p class="p-label p-label-licht"><span class="p-pulse" aria-hidden="true"></span>Specialist in woningisolatie</p>
+<h1>Start met <span class="p-goud">besparen</span></h1>
+<p class="p-lead">Een warmer huis en een lagere energierekening beginnen bij goede isolatie. Onze adviseur komt gratis bij u thuis, kijkt eerlijk wat uw woning nodig heeft en zoekt uit op welke subsidie u recht heeft.</p>
+<div class="p-knoppen"><a href="/subsidiecheck?bron=homepage" class="btn p-btn-goud">Doe de gratis subsidiecheck <span class="p-pijl" aria-hidden="true">→</span></a><a href="contact.html" class="btn p-btn-glas">Adviesgesprek aanvragen</a></div>
+<ul class="p-chips">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#F4BE3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Gratis en vrijblijvend</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#F4BE3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>25 jaar garantie</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#F4BE3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="https://wa.me/31685235975" target="_blank" rel="noopener">WhatsApp ons, 24/7</a></li>
 </ul>
-<a href="dakisolatie.html">Meer over dakisolatie →</a>
 </div>
-</details>
-
-<details class="dn-item">
-<summary><span>Spouwmuurisolatie</span><span class="dn-pijl" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9 L12 15 L18 9" stroke="#1A73B8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-<div class="dn-tekst">
-<p>Tussen uw binnen- en buitenmuur zit vaak een luchtlaag zonder isolatie. Wij vullen die spouw van buitenaf via kleine gaatjes in de voegen, die we daarna netjes dichtmaken in de kleur van uw voegwerk. Binnen merkt u niets van het werk, alleen van het resultaat. Bij de meeste woningen zijn we binnen een dag klaar.</p>
-<a href="spouwmuurisolatie.html">Meer over spouwmuurisolatie →</a>
+<div class="p-hero-beeld">
+<div class="p-scene">
+<div class="p-frame">
+<img class="p-slide is-on" src="img/hero-adviesgesprek.jpg" alt="Adviseur van Nederlandse Isolatiegroep in gesprek met een stel aan de eettafel" width="1536" height="864" fetchpriority="high" style="object-position:60% 30%">
+<img class="p-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="img/hero-huis-avond.webp" alt="" width="1200" height="960" decoding="async">
+<img class="p-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="img/hero-woonkamer-lamp.webp" alt="" width="1200" height="960" decoding="async">
+<img class="p-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="img/hero-huis-baksteen.webp" alt="" width="1200" height="960" decoding="async">
+<span class="p-glans" aria-hidden="true"></span>
+<div class="p-frame-onder"><div class="p-dots" role="group" aria-label="Foto's"></div></div>
 </div>
-</details>
-
-<details class="dn-item">
-<summary><span>Vloerisolatie</span><span class="dn-pijl" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9 L12 15 L18 9" stroke="#1A73B8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-<div class="dn-tekst">
-<p>Koude voeten op de begane grond? Wij isoleren uw vloer vanaf de onderkant, via het luik naar de kruipruimte. Er is geen breekwerk in huis en uw meubels kunnen blijven staan. Uw vloer voelt direct warmer aan en er trekt minder kou en vocht omhoog.</p>
-<a href="vloerisolatie.html">Meer over vloerisolatie →</a>
-</div>
-</details>
-
-<details class="dn-item">
-<summary><span>Bodemisolatie</span><span class="dn-pijl" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9 L12 15 L18 9" stroke="#1A73B8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-<div class="dn-tekst">
-<p>Is uw kruipruimte te laag voor vloerisolatie, of is die vochtig? Dan brengen we een isolerende laag aan op de bodem van de kruipruimte. Die houdt kou en vocht uit de grond tegen, zodat uw kruipruimte droger blijft en uw vloer minder koud wordt. Ook een goede aanvulling op vloerisolatie.</p>
-<a href="bodemisolatie.html">Meer over bodemisolatie →</a>
-</div>
-</details>
-
-<details class="dn-item">
-<summary><span>HR++ glas</span><span class="dn-pijl" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9 L12 15 L18 9" stroke="#1A73B8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-<div class="dn-tekst">
-<p>Ramen zijn vaak de zwakste plek van een huis. Met HR++ glas in uw bestaande kozijnen, of triple glas in nieuwe kozijnen, houdt u de warmte binnen en de kou buiten. Minder tocht bij het raam, minder condens op de ruit en een stiller huis.</p>
-<a href="isolatieglas.html">Meer over isolatieglas →</a>
-</div>
-</details>
-
-<details class="dn-item">
-<summary><span>Subsidie</span><span class="dn-pijl" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9 L12 15 L18 9" stroke="#1A73B8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
-<div class="dn-tekst">
-<p>Als huiseigenaar krijgt u via de ISDE-regeling van de overheid een vast bedrag per vierkante meter isolatie terug. Combineert u binnen 24 maanden twee of meer maatregelen, dan verdubbelt dat bedrag. Wij zoeken uit wat voor uw woning geldt en zorgen dat u alle papieren heeft voor de aanvraag. Subsidie is altijd afhankelijk van de voorwaarden van RVO.</p>
-<a href="subsidie.html">Meer over subsidie →</a>
-</div>
-</details>
-
+<div class="p-zweef p-z1" aria-hidden="true"><div class="p-zweef-in"><span class="p-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2A44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span><span><strong>25 jaar garantie</strong><small>op ons werk</small></span></div></div>
+<div class="p-zweef p-z2" aria-hidden="true"><div class="p-zweef-in"><span class="p-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2A44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span><span><strong>Vaak binnen 1 dag klaar</strong><small>bij de meeste woningen</small></span></div></div>
+<div class="p-zweef p-z3" aria-hidden="true"><div class="p-zweef-in"><span class="p-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2A44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7.2A6 6 0 1 0 17 16.8"/><path d="M4.5 10.5h8M4.5 13.5h8"/></svg></span><span><strong>Hulp bij subsidie</strong><small>wij zoeken het voor u uit</small></span></div></div>
 </div>
 </div>
 </div>
 </section>
+
+<!-- Kerncijfers (vallen over de rand van de hero) -->
+<div class="wrap p-cijfers-wrap">
+<div class="p-cijfers">
+<div class="p-cijfer"><span class="p-getal" data-tot="15">15<em>+</em></span><p><strong>jaar ervaring</strong> in woningisolatie</p></div>
+<div class="p-cijfer"><span class="p-getal" data-tot="25">25</span><p><strong>jaar garantie</strong> op ons werk</p></div>
+<div class="p-cijfer"><span class="p-getal" data-tot="5">5</span><p><strong>soorten isolatie</strong>, van dak tot bodem</p></div>
+<div class="p-cijfer"><span class="p-getal">1</span><p><strong>vast aanspreekpunt</strong>, van gesprek tot oplevering</p></div>
+</div>
+</div>
+
+<!-- 5. Waar wilt u beginnen: interactief 3D-huis (vervangt "Direct naar") -->
+<section id="huis3d" class="p-huis-sectie" aria-labelledby="huis-titel">
+<div class="wrap">
+<div class="p-huis-kop">
+<p class="p-label"><span class="p-pulse" aria-hidden="true"></span>Van dak tot bodem</p>
+<h2 id="huis-titel">Waar wilt u beginnen?</h2>
+<p class="p-sub">Kies een deel van het huis en zie wat wij daar voor u kunnen doen.</p>
+</div>
+<div class="p-huis-grid">
+<div class="p-huis"><svg class="h-svg" viewBox="-207 -316 466 709" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D-doorsnede van een huis met isolatie in het dak, de spouwmuur, het glas, de vloer en de bodem"><defs>
+<linearGradient id="gMuurX" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D57E5F"/><stop offset="1" stop-color="#B9634A"/></linearGradient>
+<linearGradient id="gMuurY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BE6A4F"/><stop offset="1" stop-color="#9E5139"/></linearGradient>
+<linearGradient id="gDakV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C4A6B"/><stop offset="1" stop-color="#16304D"/></linearGradient>
+<linearGradient id="gDakA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E3A5A"/><stop offset="1" stop-color="#132C47"/></linearGradient>
+<linearGradient id="gGlas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DFF1FD"/><stop offset=".55" stop-color="#9FD0F2"/><stop offset="1" stop-color="#6FB3E3"/></linearGradient>
+<linearGradient id="gGlasX" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CBE6FA"/><stop offset="1" stop-color="#5FA3D6"/></linearGradient>
+<linearGradient id="gIsoTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9D8F7"/><stop offset="1" stop-color="#6FB8EC"/></linearGradient>
+<radialGradient id="gSchaduw"><stop offset="0" stop-color="rgba(15,42,68,.35)"/><stop offset="1" stop-color="rgba(15,42,68,0)"/></radialGradient>
+<filter id="fGloed" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><ellipse class="h-schaduw" cx="26" cy="240" rx="196" ry="34" fill="url(#gSchaduw)"/><g class="h-part h-bodem" data-part="bodem"><g class="h-lift"><polygon points="239.0,195.0 52.0,303.0 52.0,280.5 239.0,172.5" fill="#B89A6B"/><polygon points="-187.1,165.0 52.0,303.0 52.0,280.5 -187.1,142.5" fill="#A3875B"/><polygon points="0.0,34.5 239.0,172.5 52.0,280.5 -187.1,142.5" fill="#D9C7A2"/><g class="h-iso"><polygon points="220.8,172.5 52.0,270.0 52.0,262.5 220.8,165.0" fill="#5FAEE8"/><polygon points="-168.9,142.5 52.0,270.0 52.0,262.5 -168.9,135.0" fill="#4A9AD6"/><polygon points="0.0,37.5 220.8,165.0 52.0,262.5 -168.9,135.0" fill="url(#gIsoTop)"/></g><g class="h-iso h-parels"><circle cx="0.0" cy="43.5" r="2.1"/><circle cx="-6.5" cy="54.8" r="2.1"/><circle cx="-26.0" cy="58.5" r="2.1"/><circle cx="-32.5" cy="69.8" r="2.1"/><circle cx="-52.0" cy="73.5" r="2.1"/><circle cx="-58.5" cy="84.8" r="2.1"/><circle cx="-77.9" cy="88.5" r="2.1"/><circle cx="-84.4" cy="99.8" r="2.1"/><circle cx="-103.9" cy="103.5" r="2.1"/><circle cx="-110.4" cy="114.7" r="2.1"/><circle cx="-129.9" cy="118.5" r="2.1"/><circle cx="-136.4" cy="129.8" r="2.1"/><circle cx="-155.9" cy="133.5" r="2.1"/><circle cx="13.0" cy="51.0" r="2.1"/><circle cx="6.5" cy="62.2" r="2.1"/><circle cx="-13.0" cy="66.0" r="2.1"/><circle cx="-19.5" cy="77.2" r="2.1"/><circle cx="-39.0" cy="81.0" r="2.1"/><circle cx="-45.5" cy="92.2" r="2.1"/><circle cx="-65.0" cy="96.0" r="2.1"/><circle cx="-71.4" cy="107.2" r="2.1"/><circle cx="-90.9" cy="111.0" r="2.1"/><circle cx="-97.4" cy="122.2" r="2.1"/><circle cx="-116.9" cy="126.0" r="2.1"/><circle cx="-123.4" cy="137.2" r="2.1"/><circle cx="-142.9" cy="141.0" r="2.1"/><circle cx="26.0" cy="58.5" r="2.1"/><circle cx="19.5" cy="69.8" r="2.1"/><circle cx="0.0" cy="73.5" r="2.1"/><circle cx="-6.5" cy="84.8" r="2.1"/><circle cx="-26.0" cy="88.5" r="2.1"/><circle cx="-32.5" cy="99.8" r="2.1"/><circle cx="-52.0" cy="103.5" r="2.1"/><circle cx="-58.5" cy="114.7" r="2.1"/><circle cx="-77.9" cy="118.5" r="2.1"/><circle cx="-84.4" cy="129.8" r="2.1"/><circle cx="-103.9" cy="133.5" r="2.1"/><circle cx="-110.4" cy="144.8" r="2.1"/><circle cx="-129.9" cy="148.5" r="2.1"/><circle cx="39.0" cy="66.0" r="2.1"/><circle cx="32.5" cy="77.2" r="2.1"/><circle cx="13.0" cy="81.0" r="2.1"/><circle cx="6.5" cy="92.2" r="2.1"/><circle cx="-13.0" cy="96.0" r="2.1"/><circle cx="-19.5" cy="107.2" r="2.1"/><circle cx="-39.0" cy="111.0" r="2.1"/><circle cx="-45.5" cy="122.2" r="2.1"/><circle cx="-65.0" cy="126.0" r="2.1"/><circle cx="-71.4" cy="137.2" r="2.1"/><circle cx="-90.9" cy="141.0" r="2.1"/><circle cx="-97.4" cy="152.2" r="2.1"/><circle cx="-116.9" cy="156.0" r="2.1"/><circle cx="52.0" cy="73.5" r="2.1"/><circle cx="45.5" cy="84.8" r="2.1"/><circle cx="26.0" cy="88.5" r="2.1"/><circle cx="19.5" cy="99.8" r="2.1"/><circle cx="0.0" cy="103.5" r="2.1"/><circle cx="-6.5" cy="114.7" r="2.1"/><circle cx="-26.0" cy="118.5" r="2.1"/><circle cx="-32.5" cy="129.8" r="2.1"/><circle cx="-52.0" cy="133.5" r="2.1"/><circle cx="-58.5" cy="144.8" r="2.1"/><circle cx="-77.9" cy="148.5" r="2.1"/><circle cx="-84.4" cy="159.8" r="2.1"/><circle cx="-103.9" cy="163.5" r="2.1"/><circle cx="65.0" cy="81.0" r="2.1"/><circle cx="58.5" cy="92.2" r="2.1"/><circle cx="39.0" cy="96.0" r="2.1"/><circle cx="32.5" cy="107.2" r="2.1"/><circle cx="13.0" cy="111.0" r="2.1"/><circle cx="6.5" cy="122.2" r="2.1"/><circle cx="-13.0" cy="126.0" r="2.1"/><circle cx="-19.5" cy="137.2" r="2.1"/><circle cx="-39.0" cy="141.0" r="2.1"/><circle cx="-45.5" cy="152.2" r="2.1"/><circle cx="-65.0" cy="156.0" r="2.1"/><circle cx="-71.4" cy="167.2" r="2.1"/><circle cx="-90.9" cy="171.0" r="2.1"/><circle cx="77.9" cy="88.5" r="2.1"/><circle cx="71.4" cy="99.8" r="2.1"/><circle cx="52.0" cy="103.5" r="2.1"/><circle cx="45.5" cy="114.7" r="2.1"/><circle cx="26.0" cy="118.5" r="2.1"/><circle cx="19.5" cy="129.8" r="2.1"/><circle cx="0.0" cy="133.5" r="2.1"/><circle cx="-6.5" cy="144.8" r="2.1"/><circle cx="-26.0" cy="148.5" r="2.1"/><circle cx="-32.5" cy="159.8" r="2.1"/><circle cx="-52.0" cy="163.5" r="2.1"/><circle cx="-58.5" cy="174.7" r="2.1"/><circle cx="-77.9" cy="178.5" r="2.1"/><circle cx="90.9" cy="96.0" r="2.1"/><circle cx="84.4" cy="107.2" r="2.1"/><circle cx="65.0" cy="111.0" r="2.1"/><circle cx="58.5" cy="122.2" r="2.1"/><circle cx="39.0" cy="126.0" r="2.1"/><circle cx="32.5" cy="137.2" r="2.1"/><circle cx="13.0" cy="141.0" r="2.1"/><circle cx="6.5" cy="152.2" r="2.1"/><circle cx="-13.0" cy="156.0" r="2.1"/><circle cx="-19.5" cy="167.2" r="2.1"/><circle cx="-39.0" cy="171.0" r="2.1"/><circle cx="-45.5" cy="182.2" r="2.1"/><circle cx="-65.0" cy="186.0" r="2.1"/><circle cx="103.9" cy="103.5" r="2.1"/><circle cx="97.4" cy="114.7" r="2.1"/><circle cx="77.9" cy="118.5" r="2.1"/><circle cx="71.4" cy="129.8" r="2.1"/><circle cx="52.0" cy="133.5" r="2.1"/><circle cx="45.5" cy="144.8" r="2.1"/><circle cx="26.0" cy="148.5" r="2.1"/><circle cx="19.5" cy="159.8" r="2.1"/><circle cx="0.0" cy="163.5" r="2.1"/><circle cx="-6.5" cy="174.7" r="2.1"/><circle cx="-26.0" cy="178.5" r="2.1"/><circle cx="-32.5" cy="189.7" r="2.1"/><circle cx="-52.0" cy="193.5" r="2.1"/><circle cx="116.9" cy="111.0" r="2.1"/><circle cx="110.4" cy="122.2" r="2.1"/><circle cx="90.9" cy="126.0" r="2.1"/><circle cx="84.4" cy="137.2" r="2.1"/><circle cx="65.0" cy="141.0" r="2.1"/><circle cx="58.5" cy="152.2" r="2.1"/><circle cx="39.0" cy="156.0" r="2.1"/><circle cx="32.5" cy="167.2" r="2.1"/><circle cx="13.0" cy="171.0" r="2.1"/><circle cx="6.5" cy="182.2" r="2.1"/><circle cx="-13.0" cy="186.0" r="2.1"/><circle cx="-19.5" cy="197.2" r="2.1"/><circle cx="-39.0" cy="201.0" r="2.1"/><circle cx="129.9" cy="118.5" r="2.1"/><circle cx="123.4" cy="129.8" r="2.1"/><circle cx="103.9" cy="133.5" r="2.1"/><circle cx="97.4" cy="144.8" r="2.1"/><circle cx="77.9" cy="148.5" r="2.1"/><circle cx="71.4" cy="159.8" r="2.1"/><circle cx="52.0" cy="163.5" r="2.1"/><circle cx="45.5" cy="174.7" r="2.1"/><circle cx="26.0" cy="178.5" r="2.1"/><circle cx="19.5" cy="189.7" r="2.1"/><circle cx="0.0" cy="193.5" r="2.1"/><circle cx="-6.5" cy="204.7" r="2.1"/><circle cx="-26.0" cy="208.5" r="2.1"/><circle cx="142.9" cy="126.0" r="2.1"/><circle cx="136.4" cy="137.2" r="2.1"/><circle cx="116.9" cy="141.0" r="2.1"/><circle cx="110.4" cy="152.2" r="2.1"/><circle cx="90.9" cy="156.0" r="2.1"/><circle cx="84.4" cy="167.2" r="2.1"/><circle cx="65.0" cy="171.0" r="2.1"/><circle cx="58.5" cy="182.2" r="2.1"/><circle cx="39.0" cy="186.0" r="2.1"/><circle cx="32.5" cy="197.2" r="2.1"/><circle cx="13.0" cy="201.0" r="2.1"/><circle cx="6.5" cy="212.2" r="2.1"/><circle cx="-13.0" cy="216.0" r="2.1"/><circle cx="155.9" cy="133.5" r="2.1"/><circle cx="149.4" cy="144.8" r="2.1"/><circle cx="129.9" cy="148.5" r="2.1"/><circle cx="123.4" cy="159.8" r="2.1"/><circle cx="103.9" cy="163.5" r="2.1"/><circle cx="97.4" cy="174.7" r="2.1"/><circle cx="77.9" cy="178.5" r="2.1"/><circle cx="71.4" cy="189.7" r="2.1"/><circle cx="52.0" cy="193.5" r="2.1"/><circle cx="45.5" cy="204.7" r="2.1"/><circle cx="26.0" cy="208.5" r="2.1"/><circle cx="19.5" cy="219.7" r="2.1"/><circle cx="0.0" cy="223.5" r="2.1"/><circle cx="168.9" cy="141.0" r="2.1"/><circle cx="162.4" cy="152.2" r="2.1"/><circle cx="142.9" cy="156.0" r="2.1"/><circle cx="136.4" cy="167.2" r="2.1"/><circle cx="116.9" cy="171.0" r="2.1"/><circle cx="110.4" cy="182.2" r="2.1"/><circle cx="90.9" cy="186.0" r="2.1"/><circle cx="84.4" cy="197.2" r="2.1"/><circle cx="65.0" cy="201.0" r="2.1"/><circle cx="58.5" cy="212.2" r="2.1"/><circle cx="39.0" cy="216.0" r="2.1"/><circle cx="32.5" cy="227.2" r="2.1"/><circle cx="13.0" cy="231.0" r="2.1"/><circle cx="181.9" cy="148.5" r="2.1"/><circle cx="175.4" cy="159.8" r="2.1"/><circle cx="155.9" cy="163.5" r="2.1"/><circle cx="149.4" cy="174.7" r="2.1"/><circle cx="129.9" cy="178.5" r="2.1"/><circle cx="123.4" cy="189.7" r="2.1"/><circle cx="103.9" cy="193.5" r="2.1"/><circle cx="97.4" cy="204.7" r="2.1"/><circle cx="77.9" cy="208.5" r="2.1"/><circle cx="71.4" cy="219.7" r="2.1"/><circle cx="52.0" cy="223.5" r="2.1"/><circle cx="45.5" cy="234.7" r="2.1"/><circle cx="26.0" cy="238.5" r="2.1"/><circle cx="194.9" cy="156.0" r="2.1"/><circle cx="188.4" cy="167.2" r="2.1"/><circle cx="168.9" cy="171.0" r="2.1"/><circle cx="162.4" cy="182.2" r="2.1"/><circle cx="142.9" cy="186.0" r="2.1"/><circle cx="136.4" cy="197.2" r="2.1"/><circle cx="116.9" cy="201.0" r="2.1"/><circle cx="110.4" cy="212.2" r="2.1"/><circle cx="90.9" cy="216.0" r="2.1"/><circle cx="84.4" cy="227.2" r="2.1"/><circle cx="65.0" cy="231.0" r="2.1"/><circle cx="58.5" cy="242.2" r="2.1"/><circle cx="39.0" cy="246.0" r="2.1"/><circle cx="207.8" cy="163.5" r="2.1"/><circle cx="181.9" cy="178.5" r="2.1"/><circle cx="155.9" cy="193.5" r="2.1"/><circle cx="129.9" cy="208.5" r="2.1"/><circle cx="103.9" cy="223.5" r="2.1"/><circle cx="77.9" cy="238.5" r="2.1"/><circle cx="52.0" cy="253.5" r="2.1"/></g></g></g><g class="h-part h-vloer" data-part="vloer"><g class="h-lift"><g class="h-iso"><polygon points="200.1,138.6 52.0,224.1 52.0,215.1 200.1,129.6" fill="#5FAEE8"/><polygon points="-148.1,108.6 52.0,224.1 52.0,215.1 -148.1,99.6" fill="#4A9AD6"/><polygon points="0.0,14.1 200.1,129.6 52.0,215.1 -148.1,99.6" fill="#7CC0EE"/></g><polygon points="207.8,129.6 52.0,219.6 52.0,210.0 207.8,120.0" fill="#C3CED9"/><polygon points="-155.9,99.6 52.0,219.6 52.0,210.0 -155.9,90.0" fill="#B2BFCC"/><polygon points="0.0,0.0 207.8,120.0 52.0,210.0 -155.9,90.0" fill="#E9EEF3"/><line x1="26.0" y1="15.0" x2="-129.9" y2="105.0" class="h-lijn"/><line x1="52.0" y1="30.0" x2="-103.9" y2="120.0" class="h-lijn"/><line x1="77.9" y1="45.0" x2="-77.9" y2="135.0" class="h-lijn"/><line x1="103.9" y1="60.0" x2="-52.0" y2="150.0" class="h-lijn"/><line x1="129.9" y1="75.0" x2="-26.0" y2="165.0" class="h-lijn"/><line x1="155.9" y1="90.0" x2="0.0" y2="180.0" class="h-lijn"/><line x1="181.9" y1="105.0" x2="26.0" y2="195.0" class="h-lijn"/></g></g><g class="h-part h-muren" data-part="muren"><g class="h-lift"><polygon points="207.8,120.0 52.0,210.0 52.0,90.0 207.8,-0.0" class="h-muur-x" fill="url(#gMuurX)"/><polygon points="-155.9,90.0 52.0,210.0 52.0,90.0 -155.9,-30.0" class="h-muur-y" fill="url(#gMuurY)"/><line x1="207.8" y1="112.5" x2="52.0" y2="202.5" class="h-voeg"/><line x1="-155.9" y1="82.5" x2="52.0" y2="202.5" class="h-voeg"/><line x1="207.8" y1="105.0" x2="52.0" y2="195.0" class="h-voeg"/><line x1="-155.9" y1="75.0" x2="52.0" y2="195.0" class="h-voeg"/><line x1="207.8" y1="97.5" x2="52.0" y2="187.5" class="h-voeg"/><line x1="-155.9" y1="67.5" x2="52.0" y2="187.5" class="h-voeg"/><line x1="207.8" y1="90.0" x2="52.0" y2="180.0" class="h-voeg"/><line x1="-155.9" y1="60.0" x2="52.0" y2="180.0" class="h-voeg"/><line x1="207.8" y1="82.5" x2="52.0" y2="172.5" class="h-voeg"/><line x1="-155.9" y1="52.5" x2="52.0" y2="172.5" class="h-voeg"/><line x1="207.8" y1="75.0" x2="52.0" y2="165.0" class="h-voeg"/><line x1="-155.9" y1="45.0" x2="52.0" y2="165.0" class="h-voeg"/><line x1="207.8" y1="67.5" x2="52.0" y2="157.5" class="h-voeg"/><line x1="-155.9" y1="37.5" x2="52.0" y2="157.5" class="h-voeg"/><line x1="207.8" y1="60.0" x2="52.0" y2="150.0" class="h-voeg"/><line x1="-155.9" y1="30.0" x2="52.0" y2="150.0" class="h-voeg"/><line x1="207.8" y1="52.5" x2="52.0" y2="142.5" class="h-voeg"/><line x1="-155.9" y1="22.5" x2="52.0" y2="142.5" class="h-voeg"/><line x1="207.8" y1="45.0" x2="52.0" y2="135.0" class="h-voeg"/><line x1="-155.9" y1="15.0" x2="52.0" y2="135.0" class="h-voeg"/><line x1="207.8" y1="37.5" x2="52.0" y2="127.5" class="h-voeg"/><line x1="-155.9" y1="7.5" x2="52.0" y2="127.5" class="h-voeg"/><line x1="207.8" y1="30.0" x2="52.0" y2="120.0" class="h-voeg"/><line x1="-155.9" y1="-0.0" x2="52.0" y2="120.0" class="h-voeg"/><line x1="207.8" y1="22.5" x2="52.0" y2="112.5" class="h-voeg"/><line x1="-155.9" y1="-7.5" x2="52.0" y2="112.5" class="h-voeg"/><line x1="207.8" y1="15.0" x2="52.0" y2="105.0" class="h-voeg"/><line x1="-155.9" y1="-15.0" x2="52.0" y2="105.0" class="h-voeg"/><line x1="207.8" y1="7.5" x2="52.0" y2="97.5" class="h-voeg"/><line x1="-155.9" y1="-22.5" x2="52.0" y2="97.5" class="h-voeg"/><polygon points="0.0,-120.0 207.8,-0.0 52.0,90.0 -155.9,-30.0" fill="#D98C6E"/><g class="h-iso"><polygon points="0.0,-114.0 197.5,-0.0 52.0,84.0 -145.5,-30.0" class="h-spouw" fill="#8CC8F2"/></g><polygon points="0.0,-109.2 189.1,-0.0 52.0,79.2 -137.2,-30.0" fill="#E7D3C4"/><polygon points="0.0,-104.4 180.8,-0.0 52.0,74.4 -128.9,-30.0" fill="#33485F"/></g></g><g class="h-part h-glas" data-part="glas"><g class="h-lift"><polygon points="-137.7,70.5 -88.3,99.0 -88.3,42.0 -137.7,13.5" class="h-kozijn" fill="#F7FAFC"/><polygon points="-134.6,68.7 -114.6,80.2 -114.6,30.4 -134.6,18.9" class="h-ruit" fill="url(#gGlas)"/><polygon points="-111.5,82.0 -91.5,93.6 -91.5,43.8 -111.5,32.2" class="h-ruit" fill="url(#gGlas)"/><polygon points="-67.5,141.0 -33.8,160.5 -33.8,75.0 -67.5,55.5" class="h-kozijn" fill="#F7FAFC"/><polygon points="-64.4,142.8 -36.9,158.7 -36.9,76.8 -64.4,60.9" fill="#1B4A78"/><polygon points="-60.3,86.7 -41.0,97.8 -41.0,81.3 -60.3,70.2" class="h-ruit" fill="url(#gGlas)"/><polygon points="-13.0,142.5 36.4,171.0 36.4,114.0 -13.0,85.5" class="h-kozijn" fill="#F7FAFC"/><polygon points="-9.9,140.7 10.1,152.2 10.1,102.5 -9.9,90.9" class="h-ruit" fill="url(#gGlas)"/><polygon points="13.3,154.0 33.3,165.6 33.3,115.8 13.3,104.2" class="h-ruit" fill="url(#gGlas)"/><polygon points="187.1,102.0 140.3,129.0 140.3,72.0 187.1,45.0" class="h-kozijn" fill="#EEF3F7"/><polygon points="183.9,100.2 165.2,111.0 165.2,61.2 183.9,50.4" class="h-ruit" fill="url(#gGlasX)"/><polygon points="162.1,112.8 143.4,123.6 143.4,73.8 162.1,63.0" class="h-ruit" fill="url(#gGlasX)"/><polygon points="119.5,141.0 72.7,168.0 72.7,111.0 119.5,84.0" class="h-kozijn" fill="#EEF3F7"/><polygon points="116.4,139.2 97.7,150.0 97.7,100.2 116.4,89.4" class="h-ruit" fill="url(#gGlasX)"/><polygon points="94.6,151.8 75.9,162.6 75.9,112.8 94.6,102.0" class="h-ruit" fill="url(#gGlasX)"/><g class="h-glans"><polygon points="-132.5,69.0 -123.4,74.2 -113.0,32.2 -122.1,27.0" fill="rgba(255,255,255,.55)"/><polygon points="-7.8,141.0 1.3,146.2 11.7,104.2 2.6,99.0" fill="rgba(255,255,255,.55)"/></g></g></g><g class="h-part h-dak" data-part="dak"><g class="h-lift"><polygon points="0.0,-126.9 227.6,4.5 139.8,-30.3 -87.8,-161.7" fill="url(#gDakA)"/><polygon points="31.2,-95.5 10.4,-83.5 10.4,-162.0 31.2,-174.0" fill="#8E4E3B"/><polygon points="-10.4,-95.5 10.4,-83.5 10.4,-162.0 -10.4,-174.0" fill="#7A4232"/><polygon points="10.4,-186.0 31.2,-174.0 10.4,-162.0 -10.4,-174.0" fill="#3A2E2A"/><polygon points="207.8,-0.0 52.0,90.0 129.9,-27.0" fill="url(#gMuurX)"/><line x1="199.2" y1="-3.0" x2="60.6" y2="77.0" class="h-voeg"/><line x1="190.5" y1="-6.0" x2="69.3" y2="64.0" class="h-voeg"/><line x1="181.9" y1="-9.0" x2="77.9" y2="51.0" class="h-voeg"/><line x1="173.2" y1="-12.0" x2="86.6" y2="38.0" class="h-voeg"/><line x1="164.5" y1="-15.0" x2="95.3" y2="25.0" class="h-voeg"/><line x1="155.9" y1="-18.0" x2="103.9" y2="12.0" class="h-voeg"/><line x1="147.2" y1="-21.0" x2="112.6" y2="-1.0" class="h-voeg"/><line x1="138.6" y1="-24.0" x2="121.2" y2="-14.0" class="h-voeg"/><g class="h-iso"><polygon points="209.1,2.8 130.4,-27.3 51.7,93.7 62.1,87.7 130.4,-12.3 198.8,8.8" class="h-dakiso" fill="#8CC8F2"/></g><polygon points="-87.8,-161.7 139.8,-30.3 52.0,105.9 -175.6,-25.5" class="h-dakvlak" fill="url(#gDakV)"/><line x1="-100.4" y1="-142.2" x2="127.2" y2="-10.8" class="h-pan"/><line x1="-112.9" y1="-122.8" x2="114.7" y2="8.6" class="h-pan"/><line x1="-125.4" y1="-103.3" x2="102.1" y2="28.1" class="h-pan"/><line x1="-138.0" y1="-83.9" x2="89.6" y2="47.5" class="h-pan"/><line x1="-150.5" y1="-64.4" x2="77.1" y2="67.0" class="h-pan"/><line x1="-163.1" y1="-45.0" x2="64.5" y2="86.4" class="h-pan"/><polygon points="227.6,4.5 139.8,-30.3 52.0,105.9 52.0,114.3 139.8,-21.9 227.6,12.9" fill="#0B2036"/><line x1="-87.8" y1="-161.7" x2="139.8" y2="-30.3" class="h-nok"/></g></g><g class="h-hots"><g class="h-hl h-hl-bodem"><g class="h-hot" data-part="bodem" transform="translate(-48.1,207.7)"><circle class="h-hot-ring" r="10"/><circle class="h-hot-dot" r="8.5"/><circle class="h-hot-kern" r="3"/><g class="h-hot-label" transform="translate(16,-12.5)"><rect rx="12.5" width="64" height="25"/><text x="12" y="17">Bodem</text></g></g></g><g class="h-hl h-hl-vloer"><g class="h-hot" data-part="vloer" transform="translate(46.8,210.0)"><circle class="h-hot-ring" r="10"/><circle class="h-hot-dot" r="8.5"/><circle class="h-hot-kern" r="3"/><g class="h-hot-label" transform="translate(16,-12.5)"><rect rx="12.5" width="64" height="25"/><text x="12" y="17">Vloer</text></g></g></g><g class="h-hl h-hl-muren"><g class="h-hot" data-part="muren" transform="translate(129.9,143.4)"><circle class="h-hot-ring" r="10"/><circle class="h-hot-dot" r="8.5"/><circle class="h-hot-kern" r="3"/><g class="h-hot-label" transform="translate(16,-12.5)"><rect rx="12.5" width="97" height="25"/><text x="12" y="17">Spouwmuur</text></g></g></g><g class="h-hl h-hl-glas"><g class="h-hot" data-part="glas" transform="translate(-113.0,56.2)"><circle class="h-hot-ring" r="10"/><circle class="h-hot-dot" r="8.5"/><circle class="h-hot-kern" r="3"/><g class="h-hot-label" transform="translate(16,-12.5)"><rect rx="12.5" width="97" height="25"/><text x="12" y="17">HR++ glas</text></g></g></g><g class="h-hl h-hl-dak"><g class="h-hot" data-part="dak" transform="translate(-34.3,-33.4)"><circle class="h-hot-ring" r="10"/><circle class="h-hot-dot" r="8.5"/><circle class="h-hot-kern" r="3"/><g class="h-hot-label" transform="translate(16,-12.5)"><rect rx="12.5" width="48" height="25"/><text x="12" y="17">Dak</text></g></g></g></g></svg></div>
+<div class="p-huis-info">
+<div class="p-tabs" role="group" aria-label="Kies een onderdeel van het huis">
+<button type="button" class="p-tab" data-part="dak" aria-pressed="true" aria-controls="info-dak">Dak</button>
+<button type="button" class="p-tab" data-part="muren" aria-pressed="false" aria-controls="info-muren">Spouwmuur</button>
+<button type="button" class="p-tab" data-part="vloer" aria-pressed="false" aria-controls="info-vloer">Vloer</button>
+<button type="button" class="p-tab" data-part="bodem" aria-pressed="false" aria-controls="info-bodem">Bodem</button>
+<button type="button" class="p-tab" data-part="glas" aria-pressed="false" aria-controls="info-glas">HR++ glas</button>
+<button type="button" class="p-tab" data-part="subsidie" aria-pressed="false" aria-controls="info-subsidie">Subsidie</button>
+</div>
+<div class="p-tourbalk" aria-hidden="true"><span></span></div>
+<div class="p-panelen">
+<article class="p-info is-on" id="info-dak" data-part="dak">
+<h3>Dakisolatie <span class="p-badge">Meeste rendement</span></h3>
+<p>Warme lucht stijgt op. Bij een ongeïsoleerd dak verdwijnt daardoor een groot deel van de warmte via de bovenkant van uw huis. Daarom levert dakisolatie vaak het meeste op. Wij isoleren schuine en platte daken en, waar dat slimmer is, de zoldervloer. Het resultaat: een warm huis in de winter, een koele zolder in de zomer en een zolder die u echt kunt gebruiken.</p>
+<ul class="p-vink">
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Via het dak verdwijnt de meeste warmte</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Merkbaar warmer huis en een lagere stookrekening</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>In de zomer een koelere zolder</li>
+</ul>
+<div class="p-info-onder"><a href="contact.html" class="btn btn-groen">Gratis adviesgesprek</a><a class="p-meer" href="dakisolatie.html">Meer over dakisolatie <span aria-hidden="true">→</span></a></div>
+</article>
+<article class="p-info" id="info-muren" data-part="muren">
+<h3>Spouwmuurisolatie</h3>
+<p>Tussen uw binnen- en buitenmuur zit vaak een luchtlaag zonder isolatie. Wij vullen die spouw van buitenaf via kleine gaatjes in de voegen, die we daarna netjes dichtmaken in de kleur van uw voegwerk. Binnen merkt u niets van het werk, alleen van het resultaat. Bij de meeste woningen zijn we binnen een dag klaar.</p>
+<ul class="p-vink">
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Van buitenaf, via kleine gaatjes in de voegen</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Binnen merkt u niets van het werk</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Bij de meeste woningen binnen een dag klaar</li>
+</ul>
+<div class="p-info-onder"><a href="contact.html" class="btn btn-groen">Gratis adviesgesprek</a><a class="p-meer" href="spouwmuurisolatie.html">Meer over spouwmuurisolatie <span aria-hidden="true">→</span></a></div>
+</article>
+<article class="p-info" id="info-vloer" data-part="vloer">
+<h3>Vloerisolatie</h3>
+<p>Koude voeten op de begane grond? Wij isoleren uw vloer vanaf de onderkant, via het luik naar de kruipruimte. Er is geen breekwerk in huis en uw meubels kunnen blijven staan. Uw vloer voelt direct warmer aan en er trekt minder kou en vocht omhoog.</p>
+<ul class="p-vink">
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Via het luik naar de kruipruimte</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Geen breekwerk in huis</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Uw meubels kunnen blijven staan</li>
+</ul>
+<div class="p-info-onder"><a href="contact.html" class="btn btn-groen">Gratis adviesgesprek</a><a class="p-meer" href="vloerisolatie.html">Meer over vloerisolatie <span aria-hidden="true">→</span></a></div>
+</article>
+<article class="p-info" id="info-bodem" data-part="bodem">
+<h3>Bodemisolatie</h3>
+<p>Is uw kruipruimte te laag voor vloerisolatie, of is die vochtig? Dan brengen we een isolerende laag aan op de bodem van de kruipruimte. Die houdt kou en vocht uit de grond tegen, zodat uw kruipruimte droger blijft en uw vloer minder koud wordt. Ook een goede aanvulling op vloerisolatie.</p>
+<ul class="p-vink">
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Houdt kou en vocht uit de grond tegen</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Een drogere kruipruimte</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Goede aanvulling op vloerisolatie</li>
+</ul>
+<div class="p-info-onder"><a href="contact.html" class="btn btn-groen">Gratis adviesgesprek</a><a class="p-meer" href="bodemisolatie.html">Meer over bodemisolatie <span aria-hidden="true">→</span></a></div>
+</article>
+<article class="p-info" id="info-glas" data-part="glas">
+<h3>HR++ glas</h3>
+<p>Ramen zijn vaak de zwakste plek van een huis. Met HR++ glas in uw bestaande kozijnen, of triple glas in nieuwe kozijnen, houdt u de warmte binnen en de kou buiten. Minder tocht bij het raam, minder condens op de ruit en een stiller huis.</p>
+<ul class="p-vink">
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Minder tocht bij het raam</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Minder condens op de ruit</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Een stiller huis</li>
+</ul>
+<div class="p-info-onder"><a href="contact.html" class="btn btn-groen">Gratis adviesgesprek</a><a class="p-meer" href="isolatieglas.html">Meer over isolatieglas <span aria-hidden="true">→</span></a></div>
+</article>
+<article class="p-info" id="info-subsidie" data-part="subsidie">
+<h3>Subsidie</h3>
+<p>Als huiseigenaar krijgt u via de ISDE-regeling van de overheid een vast bedrag per vierkante meter isolatie terug. Combineert u binnen 24 maanden twee of meer maatregelen, dan verdubbelt dat bedrag. Wij zoeken uit wat voor uw woning geldt en zorgen dat u alle papieren heeft voor de aanvraag. Subsidie is altijd afhankelijk van de voorwaarden van RVO.</p>
+<ul class="p-vink">
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Een vast bedrag per vierkante meter isolatie</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Dubbel bedrag bij twee of meer maatregelen binnen 24 maanden</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6" stroke="#1A73B8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Wij zorgen dat u alle papieren heeft</li>
+</ul>
+<div class="p-info-onder"><a href="/subsidiecheck?bron=homepage" class="btn p-btn-goud">Doe de gratis subsidiecheck <span class="p-pijl" aria-hidden="true">→</span></a><a class="p-meer" href="subsidie.html">Meer over subsidie <span aria-hidden="true">→</span></a></div>
+</article>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Lopende band met de diensten -->
+<div class="p-marquee" aria-hidden="true"><div class="p-marquee-track"><span>Spouwmuurisolatie</span><span>Vloerisolatie</span><span>Bodemisolatie</span><span>Dakisolatie</span><span>HR++ en triple glas</span><span>Hulp bij subsidie</span><span>Gratis adviesgesprek</span><span>25 jaar garantie</span><span>Spouwmuurisolatie</span><span>Vloerisolatie</span><span>Bodemisolatie</span><span>Dakisolatie</span><span>HR++ en triple glas</span><span>Hulp bij subsidie</span><span>Gratis adviesgesprek</span><span>25 jaar garantie</span></div></div>
 
 <!-- Rollende fotostrook -->
 <section aria-label="Isolatie in beeld" style="padding-top:72px">
-<div class="bw-strip"><div class="bw-track"><img src="img/isolatie/spouw-gevel-boorgat.webp" alt="Bakstenen gevel met boorgat voor spouwmuurisolatie" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/vloer-pur-spuiten.webp" alt="Vloerisolatie wordt aangebracht in de kruipruimte" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/glas-raam-plaatsen.webp" alt="Monteur plaatst een nieuw raam met isolatieglas" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/dak-zolder-dakramen.webp" alt="Zolder met geïsoleerd dak en dakramen" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/spouw-isolatiewol.webp" alt="Isolatiewol wordt in een muur aangebracht" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/glas-dubbel-glas.webp" alt="Dubbel glas in een kozijn" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/vloer-monteur.webp" alt="Monteur aan het werk in de kruipruimte" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/dak-monteur-boort.webp" alt="Monteur werkt aan dakisolatie" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/glas-kozijn-afkitten.webp" alt="Kozijn wordt afgekit na het plaatsen van glas" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/glas-raam-monteren.webp" alt="Raam wordt gemonteerd" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/spouw-gevel-boorgat.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/vloer-pur-spuiten.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/glas-raam-plaatsen.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/dak-zolder-dakramen.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/spouw-isolatiewol.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/glas-dubbel-glas.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/vloer-monteur.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/dak-monteur-boort.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/glas-kozijn-afkitten.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/glas-raam-monteren.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"></div></div>
+<div class="bw-strip"><div class="bw-track"><img src="img/isolatie/spouw-gevel-boorgat.webp" alt="Bakstenen gevel met boorgat voor spouwmuurisolatie" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/vloer-pur-spuiten.webp" alt="Vloerisolatie wordt aangebracht in de kruipruimte" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/glas-raam-plaatsen.webp" alt="Monteur plaatst een nieuw raam met isolatieglas" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/dak-zolder-dakramen.webp" alt="Zolder met geïsoleerd dak en dakramen" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/spouw-isolatiewol.webp" alt="Isolatiewol wordt in een muur aangebracht" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/spouw-spuitisolatie.webp" alt="Wand met spuitisolatie rond een raamopening" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/glas-dubbel-glas.webp" alt="Dubbel glas in een kozijn" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/vloer-monteur.webp" alt="Monteur aan het werk in de kruipruimte" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/dak-monteur-boort.webp" alt="Monteur werkt aan dakisolatie" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/glas-kozijn-afkitten.webp" alt="Kozijn wordt afgekit na het plaatsen van glas" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/glas-raam-monteren.webp" alt="Raam wordt gemonteerd" width="960" height="720" loading="lazy" decoding="async"><img src="img/isolatie/spouw-gevel-boorgat.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/vloer-pur-spuiten.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/glas-raam-plaatsen.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/dak-zolder-dakramen.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/spouw-isolatiewol.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/spouw-spuitisolatie.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/glas-dubbel-glas.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/vloer-monteur.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/dak-monteur-boort.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/glas-kozijn-afkitten.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"><img src="img/isolatie/glas-raam-monteren.webp" alt="" width="960" height="720" loading="lazy" decoding="async" aria-hidden="true"></div></div>
 </section>
 
 <!-- 6. Waarom -->
 <section id="waarom" class="sectie">
 <div class="wrap" style="display:flex;flex-direction:column;gap:56px">
 <h2 class="sectietitel">Waarom kiezen voor Nederlandse Isolatiegroep</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:36px">
-<div><h3 style="margin:0 0 10px;font-size:26px">Vakmanschap</h3><p style="margin:0;font-size:18px;color:#33475B">Onze monteurs isoleren uw woning met zorg en aandacht voor detail. Ze werken met bewezen materialen, beschermen uw huis tijdens het werk en controleren hun werk voordat ze vertrekken. Met meer dan 15 jaar ervaring in woningisolatie en 25 jaar garantie op ons werk.</p></div>
-<div><h3 style="margin:0 0 10px;font-size:26px">Vaak binnen 1 dag klaar</h3><p style="margin:0;font-size:18px;color:#33475B">De meeste isolatieklussen ronden we op één dag af. U heeft weinig overlast en merkt het verschil meteen: een warmer huis vanaf de eerste avond.</p></div>
-<div><h3 style="margin:0 0 10px;font-size:26px">Persoonlijke begeleiding</h3><p style="margin:0;font-size:18px;color:#33475B">U heeft één vast aanspreekpunt, van het eerste gesprek tot na de oplevering. Iemand die uw woning en uw wensen kent en die u altijd kunt bellen of appen.</p></div>
-<div><h3 style="margin:0 0 10px;font-size:26px">Hulp bij subsidie</h3><p style="margin:0;font-size:18px;color:#33475B">Subsidie aanvragen kan ingewikkeld zijn. Wij zoeken uit op welke regelingen u recht heeft, zorgen dat de factuur alles bevat wat RVO vraagt en helpen u op verzoek bij het invullen van de aanvraag.</p></div>
+<div class="p-kaarten" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:36px">
+<div class="p-card"><span class="p-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.6 13.9 7 22l5-3 5 3-1.6-8.1"/></svg></span><h3>Vakmanschap</h3><p>Onze monteurs isoleren uw woning met zorg en aandacht voor detail. Ze werken met bewezen materialen, beschermen uw huis tijdens het werk en controleren hun werk voordat ze vertrekken. Met meer dan 15 jaar ervaring in woningisolatie en 25 jaar garantie op ons werk.</p></div>
+<div class="p-card"><span class="p-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span><h3>Vaak binnen 1 dag klaar</h3><p>De meeste isolatieklussen ronden we op één dag af. U heeft weinig overlast en merkt het verschil meteen: een warmer huis vanaf de eerste avond.</p></div>
+<div class="p-card"><span class="p-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.7A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><h3>Persoonlijke begeleiding</h3><p>U heeft één vast aanspreekpunt, van het eerste gesprek tot na de oplevering. Iemand die uw woning en uw wensen kent en die u altijd kunt bellen of appen.</p></div>
+<div class="p-card"><span class="p-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14.5l2 2 4-4.5"/></svg></span><h3>Hulp bij subsidie</h3><p>Subsidie aanvragen kan ingewikkeld zijn. Wij zoeken uit op welke regelingen u recht heeft, zorgen dat de factuur alles bevat wat RVO vraagt en helpen u op verzoek bij het invullen van de aanvraag.</p></div>
 </div>
-<div style="background:var(--grijs);border-radius:12px;padding:44px 24px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
-<p style="margin:0;font-size:20px;max-width:680px">Maak een afspraak voor een gratis adviesgesprek bij u thuis. Zo weet u precies wat isolatie uw woning oplevert, voordat u ergens aan vastzit.</p>
-<div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center">
-<a href="contact.html" class="btn btn-groen">Plan een adviesgesprek</a>
-<a href="tel:+31852501410" class="btn btn-rand">Bel 085 250 1410</a>
+<div class="p-band">
+<div class="p-band-foto" style="--foto:url(/img/band-bank-raamlicht.webp)" aria-hidden="true"></div>
+<div class="p-band-in">
+<p class="p-label p-label-licht"><span class="p-pulse" aria-hidden="true"></span>Gratis adviesgesprek</p>
+<h3>Eerst weten, dan beslissen</h3>
+<p>Maak een afspraak voor een gratis adviesgesprek bij u thuis. Zo weet u precies wat isolatie uw woning oplevert, voordat u ergens aan vastzit.</p>
+<div class="p-knoppen"><a href="contact.html" class="btn p-btn-goud">Plan een adviesgesprek <span class="p-pijl" aria-hidden="true">→</span></a><a href="tel:+31852501410" class="btn p-btn-glas">Bel 085 250 1410</a></div>
 </div>
 </div>
 </div>
@@ -417,7 +460,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--groen-t);outline-of
 <!-- 10. Subsidie -->
 <section id="subsidie" class="sectie">
 <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
-<img src="img/adviseur-offerte.jpg" alt="Adviseur legt een offerte uit aan een klant aan de keukentafel" style="flex:1 1 460px;min-width:0;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block">
+<img data-p-foto src="img/adviseur-offerte.jpg" alt="Adviseur legt een offerte uit aan een klant aan de keukentafel" style="flex:1 1 460px;min-width:0;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block">
 <div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:24px">
 <h2 style="margin:0;font-size:clamp(30px,3.4vw,42px);line-height:1.12">Subsidie op isolatie in 2026</h2>
 <p style="margin:0;font-size:19px;color:#33475B">Als huiseigenaar krijgt u via de ISDE-regeling een vast bedrag per vierkante meter isolatie terug. Neemt u binnen 24 maanden twee of meer maatregelen, dan verdubbelt dat bedrag. Wij rekenen tijdens het adviesgesprek voor u uit wat u kunt terugkrijgen en zorgen dat uw aanvraag compleet is. Wilt u nu al een indicatie? Doe de <a href="/subsidiecheck?bron=homepage">gratis subsidiecheck</a>.</p>
@@ -435,7 +478,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--groen-t);outline-of
 <p style="margin:0;font-size:19px;color:#33475B">Ramen zijn vaak de zwakste plek van een huis. Met HR++ glas in uw bestaande kozijnen, of triple glas in nieuwe kozijnen, houdt u de warmte binnen en de kou buiten. Minder tocht bij het raam, minder condens op de ruit en een stiller huis.</p>
 <a href="isolatieglas.html" class="btn btn-rand" style="align-self:flex-start">Meer over isolatieglas</a>
 </div>
-<img src="img/woning-isolatieglas.jpg" alt="Rijtjeswoning met nieuwe witte kozijnen en isolatieglas" style="flex:1 1 460px;min-width:0;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block">
+<img data-p-foto src="img/woning-isolatieglas.jpg" alt="Rijtjeswoning met nieuwe witte kozijnen en isolatieglas" style="flex:1 1 460px;min-width:0;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block">
 </div>
 </section>
 

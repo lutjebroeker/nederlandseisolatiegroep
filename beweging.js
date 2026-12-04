@@ -61,20 +61,24 @@
   var SELECTOR = [
     '.sectie h2', '.sectietitel', '.dienstkaart', '.stapkaart', '.artikel', '.review-kaart',
     '.fotorij img', 'img.foto', '.zijkaart', '.direct', '.cta', '.dn-item', '.stappen5 > *',
-    '.bw-strip', '.sectie video', '#aanvraag .wrap > *'
+    '.bw-strip', '.sectie video', '#aanvraag .wrap > *', '.p-card', '.p-huis-info', '.p-band'
   ].join(',');
 
   var hoogte = window.innerHeight || 800;
   var items = Array.prototype.slice.call(document.querySelectorAll(SELECTOR)).filter(function(el){
     // Alleen wat nog onder de vouw staat, zodat er bovenaan niets knippert.
-    return el.getBoundingClientRect().top > hoogte * 0.92 && !el.closest('.bw-reveal') && !el.closest('.m-swipe');
+    // Koppen en foto's met een eigen animatie (premium.js) slaan we over.
+    return el.getBoundingClientRect().top > hoogte * 0.92 && !el.closest('.bw-reveal') && !el.closest('.m-swipe') && !el.closest('.p-split, .p-foto');
   });
 
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if (!e.isIntersecting) return;
-      e.target.classList.add('bw-in');
-      io.unobserve(e.target);
+      var t = e.target;
+      t.classList.add('bw-in');
+      io.unobserve(t);
+      // Na het inschuiven de vertraging weghalen, zodat aanwijzen en kantelen direct reageren.
+      setTimeout(function(){ t.style.transitionDelay = ''; }, 1400);
     });
   }, {rootMargin: '0px 0px -8% 0px', threshold: 0.08});
 
