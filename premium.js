@@ -33,7 +33,8 @@
   var balk = doc.createElement('div');
   balk.className = 'p-voortgang'; balk.setAttribute('aria-hidden', 'true');
   doc.body.appendChild(balk);
-  taken.push(function(){
+  var balkCSS = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));   // dan doet de browser het zelf
+  if (!balkCSS) taken.push(function(){
     var max = root.scrollHeight - vh();
     var p = max > 0 ? Math.min(1, Math.max(0, (window.scrollY || window.pageYOffset) / max)) : 0;
     balk.style.setProperty('--p', p.toFixed(4));
@@ -179,6 +180,68 @@
       var start = function(){ if (RUSTIG) return; clearInterval(klok); klok = setInterval(volgende, 6000); };
       start();
       if (IO) new IntersectionObserver(function(es){ inBeeld = es[0].isIntersecting; }).observe(hero);
+
+      /* swipen met vinger of muis: de foto schuift mee, de volgende of vorige schuift erin */
+      var frame = hero.querySelector('.p-frame');
+      if (frame) {
+        slides.forEach(function(s){ s.setAttribute('draggable', 'false'); });
+        var veeg = null;
+        var zetX = function(el, x){ el.style.translate = (x === null) ? '' : (x.toFixed(1) + 'px 0'); };
+        frame.addEventListener('pointerdown', function(e){
+          if (e.button !== 0 || (veeg && veeg.glijdt) || e.target.closest('.p-dots')) return;
+          laad();
+          veeg = {x: e.clientX, y: e.clientY, dx: 0, id: e.pointerId, bezig: false, lx: e.clientX, lt: performance.now(), v: 0, r: 0, buur: null,
+                  w: frame.getBoundingClientRect().width || 400};
+        });
+        frame.addEventListener('pointermove', function(e){
+          if (!veeg || e.pointerId !== veeg.id || veeg.glijdt) return;
+          var dx = e.clientX - veeg.x, dy = e.clientY - veeg.y;
+          if (!veeg.bezig) {
+            if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+            if (Math.abs(dy) > Math.abs(dx)) { veeg = null; return; }   // verticaal vegen = gewoon scrollen
+            veeg.bezig = true; frame.classList.add('is-veeg'); clearInterval(klok);
+            try { frame.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          var r = dx < 0 ? 1 : -1;   // 1 = volgende foto (naar links vegen), -1 = vorige
+          if (r !== veeg.r) {
+            if (veeg.buur) { veeg.buur.classList.remove('is-buur'); zetX(veeg.buur, null); }
+            veeg.r = r; veeg.buur = slides[(nu + r + slides.length) % slides.length]; veeg.buur.classList.add('is-buur');
+          }
+          veeg.dx = dx;
+          zetX(slides[nu], dx); zetX(veeg.buur, dx + r * veeg.w);
+          var tn = performance.now();
+          if (tn > veeg.lt) { veeg.v = (e.clientX - veeg.lx) / (tn - veeg.lt); veeg.lx = e.clientX; veeg.lt = tn; }
+        });
+        var loslaten = function(e){
+          if (!veeg || (e && e.pointerId !== veeg.id) || veeg.glijdt) return;
+          var v = veeg;
+          if (!v.bezig) { veeg = null; return; }
+          var huidig = slides[nu], buur = v.buur, r = v.r;
+          var verder = e && e.type === 'pointerup' && (Math.abs(v.dx) > v.w * 0.18 || (Math.abs(v.v) > 0.4 && (v.v < 0) === (r > 0)));
+          var afronden = function(){
+            frame.classList.add('is-stil'); frame.classList.remove('is-glij', 'is-veeg');
+            if (verder) {
+              huidig.classList.remove('is-on'); buur.classList.add('is-on');
+              knoppen[nu].classList.remove('is-on'); knoppen[nu].removeAttribute('aria-current');
+              nu = slides.indexOf(buur);
+              knoppen[nu].classList.add('is-on'); knoppen[nu].setAttribute('aria-current', 'true');
+            }
+            buur.classList.remove('is-buur'); zetX(huidig, null); zetX(buur, null);
+            void frame.offsetWidth;   // eerst zonder overgang terugzetten
+            frame.classList.remove('is-stil');
+            veeg = null; start();
+          };
+          v.glijdt = true;
+          if (RUSTIG) { afronden(); return; }
+          frame.classList.add('is-glij');
+          requestAnimationFrame(function(){
+            zetX(huidig, verder ? -r * v.w : 0); zetX(buur, verder ? 0 : r * v.w);
+            setTimeout(afronden, 430);
+          });
+        };
+        frame.addEventListener('pointerup', loslaten);
+        frame.addEventListener('pointercancel', loslaten);
+      }
     }
   }
 
@@ -411,16 +474,39 @@
       grootImg.src = img.currentSrc || img.src; grootImg.alt = img.alt;
       grootTxt.textContent = kaarten[nuGroot].getAttribute('data-naam');
     };
+    /* de foto groeit vloeiend uit de ring naar groot beeld en terug (View Transitions) */
+    var VT = !!doc.startViewTransition && !RUSTIG;
+    var overgang = function(van, naar, wijzig){
+      if (!VT || !van || !naar) { wijzig(); return; }
+      van.style.viewTransitionName = 'fr-foto';
+      var t;
+      try {
+        t = doc.startViewTransition(function(){
+          van.style.viewTransitionName = '';
+          wijzig();
+          naar.style.viewTransitionName = 'fr-foto';
+          return naar.decode ? naar.decode().catch(function(){}) : null;
+        });
+      } catch (err) { van.style.viewTransitionName = ''; wijzig(); return; }
+      var schoon = function(){ naar.style.viewTransitionName = ''; van.style.viewTransitionName = ''; };
+      t.finished.then(schoon, schoon);
+    };
     var open = function(i){
-      if (!groot) return;
-      terugFocus = doc.activeElement; toon(i);
-      groot.hidden = false; root.style.overflow = 'hidden';
-      var sl = groot.querySelector('.fr-sluit'); if (sl) sl.focus();
+      if (!groot || !groot.hidden) return;
+      terugFocus = doc.activeElement;
+      overgang(kaarten[i].querySelector('img'), grootImg, function(){
+        toon(i); groot.hidden = false; root.style.overflow = 'hidden';
+        var sl = groot.querySelector('.fr-sluit'); if (sl) sl.focus();
+      });
     };
     var sluit = function(){
-      groot.hidden = true; root.style.overflow = '';
+      if (groot.hidden) return;
+      var terug = nuGroot === voorste() ? kaarten[nuGroot].querySelector('img') : null;
+      overgang(terug ? grootImg : null, terug, function(){
+        groot.hidden = true; root.style.overflow = '';
+        if (terugFocus && terugFocus.focus) terugFocus.focus();
+      });
       naarKaart(nuGroot);
-      if (terugFocus && terugFocus.focus) terugFocus.focus();
     };
     if (groot) {
       groot.querySelector('.fr-sluit').addEventListener('click', sluit);
@@ -442,6 +528,21 @@
       });
     }
   }
+
+  /* ---------- 11. Volgende pagina alvast klaarzetten (Speculation Rules) ----------
+     Wijst u een link aan (computer) of staat hij in beeld (mobiel), dan laadt de browser
+     die pagina alvast op de achtergrond. Klikken opent hem dan direct. Alleen eigen pagina's. */
+  try {
+    if (window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
+      var regels = doc.createElement('script');
+      regels.type = 'speculationrules';
+      regels.textContent = JSON.stringify({prerender: [{
+        where: {and: [{href_matches: '/*'}, {not: {selector_matches: '[target], [download], [rel~="nofollow"]'}}]},
+        eagerness: 'moderate'
+      }]});
+      doc.head.appendChild(regels);
+    }
+  } catch (err) {}
 
   plan();
 })();

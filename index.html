@@ -21,8 +21,9 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{--groen:#1A73B8;--groen-d:#135A92;--groen-l:#EAF4FC;--groen-t:#8CC8F2;--tint:#EEF6FD;--zwart:#0F2A44;--grijs:#F2F7FC;--tekst:#4A5B6C;--lijn:#DCE6F0}
 *{box-sizing:border-box}
@@ -221,16 +222,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--groen-t);outline-of
 <div class="p-hero-beeld">
 <div class="p-scene">
 <div class="p-frame">
-<img class="p-slide is-on" src="img/hero-adviesgesprek.jpg" alt="Adviseur van Nederlandse Isolatiegroep in gesprek met een stel aan de eettafel" width="1536" height="864" fetchpriority="high" style="object-position:60% 30%">
+<picture><source srcset="img/hero-adviesgesprek.avif" type="image/avif"><img class="p-slide is-on" src="img/hero-adviesgesprek.webp" alt="Adviseur van Nederlandse Isolatiegroep in gesprek met een stel aan de eettafel" width="1536" height="864" fetchpriority="high" style="object-position:60% 30%"></picture>
 <img class="p-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="img/hero-huis-avond.webp" alt="" width="1200" height="960" decoding="async">
 <img class="p-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="img/hero-woonkamer-lamp.webp" alt="" width="1200" height="960" decoding="async">
 <img class="p-slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="img/hero-huis-baksteen.webp" alt="" width="1200" height="960" decoding="async">
 <span class="p-glans" aria-hidden="true"></span>
 <div class="p-frame-onder"><div class="p-dots" role="group" aria-label="Foto's"></div></div>
 </div>
-<div class="p-zweef p-z1" aria-hidden="true"><div class="p-zweef-in"><span class="p-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2A44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span><span><strong>25 jaar garantie</strong><small>op ons werk</small></span></div></div>
-<div class="p-zweef p-z2" aria-hidden="true"><div class="p-zweef-in"><span class="p-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2A44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span><span><strong>Vaak binnen 1 dag klaar</strong><small>bij de meeste woningen</small></span></div></div>
-<div class="p-zweef p-z3" aria-hidden="true"><div class="p-zweef-in"><span class="p-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2A44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7.2A6 6 0 1 0 17 16.8"/><path d="M4.5 10.5h8M4.5 13.5h8"/></svg></span><span><strong>Hulp bij subsidie</strong><small>wij zoeken het voor u uit</small></span></div></div>
 </div>
 </div>
 </div>
@@ -496,7 +494,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--groen-t);outline-of
 <!-- 10. Subsidie -->
 <section id="subsidie" class="sectie">
 <div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
-<img data-p-foto src="img/adviseur-offerte.jpg" alt="Adviseur legt een offerte uit aan een klant aan de keukentafel" style="flex:1 1 460px;min-width:0;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block">
+<img data-p-foto src="img/adviseur-offerte.webp" alt="Adviseur legt een offerte uit aan een klant aan de keukentafel" style="flex:1 1 460px;min-width:0;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block">
 <div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:24px">
 <h2 style="margin:0;font-size:clamp(30px,3.4vw,42px);line-height:1.12">Subsidie op isolatie in 2026</h2>
 <p style="margin:0;font-size:19px;color:#33475B">Als huiseigenaar krijgt u via de ISDE-regeling een vast bedrag per vierkante meter isolatie terug. Neemt u binnen 24 maanden twee of meer maatregelen, dan verdubbelt dat bedrag. Wij rekenen tijdens het adviesgesprek voor u uit wat u kunt terugkrijgen en zorgen dat uw aanvraag compleet is. Wilt u nu al een indicatie? Doe de <a href="/subsidiecheck?bron=homepage">gratis subsidiecheck</a>.</p>
@@ -514,7 +512,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--groen-t);outline-of
 <p style="margin:0;font-size:19px;color:#33475B">Ramen zijn vaak de zwakste plek van een huis. Met HR++ glas in uw bestaande kozijnen, of triple glas in nieuwe kozijnen, houdt u de warmte binnen en de kou buiten. Minder tocht bij het raam, minder condens op de ruit en een stiller huis.</p>
 <a href="isolatieglas.html" class="btn btn-rand" style="align-self:flex-start">Meer over isolatieglas</a>
 </div>
-<img data-p-foto src="img/woning-isolatieglas.jpg" alt="Rijtjeswoning met nieuwe witte kozijnen en isolatieglas" style="flex:1 1 460px;min-width:0;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block">
+<img data-p-foto src="img/woning-isolatieglas.webp" alt="Rijtjeswoning met nieuwe witte kozijnen en isolatieglas" style="flex:1 1 460px;min-width:0;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block">
 </div>
 </section>
 
@@ -561,9 +559,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--groen-t);outline-of
 <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
 <h2 style="margin:0;font-size:clamp(30px,3.4vw,40px)">Meest gelezen artikelen</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px">
-<article class="artikel"><img src="img/artikel-spouwmuur.jpg" alt="Wit modelhuisje met een lichtblauwe gebreide sjaal"><h3>De kosten van spouwmuurisolatie</h3><p>Wat kost het om uw spouwmuur te laten isoleren? We zetten de mogelijkheden en prijzen per type woning op een rij.</p><a href="kosten-spouwmuurisolatie.html">Meer over spouwmuurisolatie</a></article>
-<article class="artikel"><img src="img/artikel-kruipruimte.jpg" alt="Geïsoleerde vloer gezien vanuit de kruipruimte"><h3>Kruipruimte isoleren: de investering waard</h3><p>Een geïsoleerde kruipruimte zorgt voor warmere vloeren, minder vocht en minder warmteverlies.</p><a href="kruipruimte-isoleren.html">Meer over kruipruimte isoleren</a></article>
-<article class="artikel"><img src="img/artikel-besparing.jpg" alt="Modelhuisje naast een energielabel en een rekenmachine"><h3>Wat levert isolatie op?</h3><p>Wat u bespaart hangt af van uw woning en de maatregel. Hier leest u per maatregel wat u kunt verwachten.</p><a href="wat-levert-isolatie-op.html">Meer over kosten en besparing</a></article>
+<article class="artikel"><img src="img/artikel-spouwmuur.webp" alt="Wit modelhuisje met een lichtblauwe gebreide sjaal"><h3>De kosten van spouwmuurisolatie</h3><p>Wat kost het om uw spouwmuur te laten isoleren? We zetten de mogelijkheden en prijzen per type woning op een rij.</p><a href="kosten-spouwmuurisolatie.html">Meer over spouwmuurisolatie</a></article>
+<article class="artikel"><img src="img/artikel-kruipruimte.webp" alt="Geïsoleerde vloer gezien vanuit de kruipruimte"><h3>Kruipruimte isoleren: de investering waard</h3><p>Een geïsoleerde kruipruimte zorgt voor warmere vloeren, minder vocht en minder warmteverlies.</p><a href="kruipruimte-isoleren.html">Meer over kruipruimte isoleren</a></article>
+<article class="artikel"><img src="img/artikel-besparing.webp" alt="Modelhuisje naast een energielabel en een rekenmachine"><h3>Wat levert isolatie op?</h3><p>Wat u bespaart hangt af van uw woning en de maatregel. Hier leest u per maatregel wat u kunt verwachten.</p><a href="wat-levert-isolatie-op.html">Meer over kosten en besparing</a></article>
 </div>
 <a href="kennisbank.html" class="btn btn-rand" style="align-self:center;margin-top:24px">Naar het kenniscentrum</a>
 </div>

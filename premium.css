@@ -109,6 +109,13 @@ html{scroll-padding-top:84px}
 .p-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;
   animation:pKenBurns 14s ease-in-out infinite alternate;animation-play-state:paused}
 .p-slide.is-on{opacity:1}
+/* swipen: de foto schuift mee met vinger of muis */
+.p-frame{touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.p-frame.is-veeg{cursor:grabbing}
+.p-frame.is-veeg .p-slide,.p-frame.is-stil .p-slide{transition:none}
+.p-slide.is-buur{opacity:1}
+.p-frame.is-glij .p-slide{transition:translate .42s cubic-bezier(.2,.75,.25,1)}
+.p-dots{cursor:auto}
 .p-slide.is-on,.p-slide.is-uit{animation-play-state:running}
 @keyframes pKenBurns{from{scale:1.03}to{scale:1.14}}
 .p-glans{position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.18) 0%,transparent 38%,transparent 70%,rgba(10,30,51,.35) 100%)}
@@ -532,3 +539,36 @@ footer a[aria-label="Instagram"]:hover,footer a[aria-label="Facebook"]:hover{bac
   .p-marquee{overflow-x:auto}
   .btn::after{display:none}
 }
+
+/* =====================================================================
+   NIEUWE WEBTECHNIEKEN (2026). Alles werkt alleen waar de browser het kent;
+   in andere browsers blijft de site gewoon zoals hij was.
+   ===================================================================== */
+/* Vloeiende overgang tussen pagina's (View Transitions tussen documenten: Chrome, Edge, Safari) */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{navigation:auto}
+}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
+/* foto uit de fotoring vloeiend groot maken (zie premium.js) */
+::view-transition-group(fr-foto){animation-duration:.48s;animation-timing-function:cubic-bezier(.2,.75,.25,1)}
+::view-transition-old(fr-foto),::view-transition-new(fr-foto){height:100%;object-fit:cover}
+:root:active-view-transition .fr-groot{animation:none}
+/* voortgangsbalk rekent de browser zelf uit (scroll-driven animations), zonder JavaScript */
+@supports (animation-timeline: scroll()){
+  .p-voortgang{animation:pVoortgang linear both;animation-timeline:scroll(root block)}
+  @keyframes pVoortgang{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+/* veelgestelde vragen klappen vloeiend open en dicht (::details-content en interpolate-size) */
+@media (prefers-reduced-motion: no-preference){
+  .faq{interpolate-size:allow-keywords}
+  .faq details::details-content{block-size:0;overflow-y:clip;transition:block-size .38s cubic-bezier(.2,.75,.25,1),content-visibility .38s allow-discrete}
+  .faq details[open]::details-content{block-size:auto}
+}
+/* tabel in de privacyverklaring: op mobiel zijwaarts te scrollen, niet de hele pagina */
+.tabel{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px}
+.tabel table{border-collapse:collapse;min-width:520px;width:100%}
+.tabel th,.tabel td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #DCE6F0}
+.tabel th{font-family:'Space Grotesk',sans-serif;color:#0F2A44}
+/* rustiger regelafbreking in koppen en tekst */
+h1,h2,h3{text-wrap:balance}
+p,li,figcaption{text-wrap:pretty}
