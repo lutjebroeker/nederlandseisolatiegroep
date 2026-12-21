@@ -167,7 +167,10 @@
         <div class="nig-field"><label for="nig-ln">Achternaam</label><input id="nig-ln" autocomplete="family-name"></div>
       </div>
       <div class="nig-field"><label for="nig-tel">Telefoonnummer</label><input id="nig-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12345678"></div>
-      <div class="nig-field"><label for="nig-plaats">Woonplaats</label><input id="nig-plaats" autocomplete="address-level2" placeholder="Bijvoorbeeld Hoorn"></div>
+      <div class="nig-row">
+        <div class="nig-field"><label for="nig-plaats">Woonplaats</label><input id="nig-plaats" autocomplete="address-level2" placeholder="Bijvoorbeeld Hoorn"></div>
+        <div class="nig-field"><label for="nig-leeftijd">Leeftijd</label><input id="nig-leeftijd" type="number" inputmode="numeric" min="15" max="80" placeholder="Bijvoorbeeld 21"></div>
+      </div>
       <div class="nig-field"><label for="nig-mail">E-mailadres <span>(optioneel)</span></label><input id="nig-mail" type="email" inputmode="email" autocomplete="email" placeholder="naam@voorbeeld.nl"></div>
       <div class="nig-field"><label for="nig-why">Waarom wil je bij ons werken? <span>(optioneel)</span></label><textarea id="nig-why" maxlength="500" placeholder="Een paar zinnen is genoeg"></textarea></div>
       <label class="nig-consent"><input type="checkbox" id="nig-ok">
@@ -242,17 +245,19 @@
 
   $("nig-send").addEventListener("click", function(){
     var fn=$("nig-fn").value.trim(), ln=$("nig-ln").value.trim(), tel=$("nig-tel").value.trim(),
-        plaats=$("nig-plaats").value.trim(), mail=$("nig-mail").value.trim(), why=$("nig-why").value.trim();
+        plaats=$("nig-plaats").value.trim(), leeftijd=$("nig-leeftijd").value.trim(), mail=$("nig-mail").value.trim(), why=$("nig-why").value.trim();
     var err=$("nig-c-err"); err.textContent="";
     if (!fn || !ln) { err.textContent="Vul je voor- en achternaam in."; return; }
     if (tel.replace(/[^0-9+]/g,"").length < 10) { err.textContent="Vul een geldig telefoonnummer in."; return; }
     if (!plaats) { err.textContent="Vul je woonplaats in."; return; }
+    var lft = parseInt(leeftijd, 10);
+    if (!leeftijd || isNaN(lft) || lft < 15 || lft > 80) { err.textContent="Vul je leeftijd in."; return; }
     if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { err.textContent="Controleer je e-mailadres, of laat het leeg."; return; }
     if (!$("nig-ok").checked) { err.textContent="Geef toestemming zodat we contact met je kunnen opnemen."; return; }
 
     var lead = {
       formulier: "Sollicitatiecheck",
-      voornaam: fn, achternaam: ln, telefoon: tel, woonplaats: plaats, email: mail,
+      voornaam: fn, achternaam: ln, leeftijd: lft, telefoon: tel, woonplaats: plaats, email: mail,
       functie: "Verkoper", ervaring: LABELS.ervaring[S.ervaring],
       beschikbaarheid: LABELS.dagen[S.dagen],
       motivatie: why, bron: S.bron, campagne: S.campagne, datum: new Date().toISOString()
@@ -260,7 +265,7 @@
     var btn=this; btn.disabled=true; btn.textContent="Versturen…";
     var finish = function(){
       $("nig-done-title").textContent = "Bedankt, " + fn + "!";
-      var rows = [["Functie", "Verkoper"], ["Ervaring", lead.ervaring], ["Beschikbaar", lead.beschikbaarheid], ["Woonplaats", plaats]];
+      var rows = [["Functie", "Verkoper"], ["Ervaring", lead.ervaring], ["Beschikbaar", lead.beschikbaarheid], ["Woonplaats", plaats], ["Leeftijd", lft]];
       $("nig-summary").innerHTML = rows.map(function(r){ return "<li><span>"+r[0]+"</span><span>"+String(r[1]).replace(/</g,"&lt;")+"</span></li>"; }).join("");
       show("done"); hist = [];
     };
