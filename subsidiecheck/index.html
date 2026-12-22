@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gratis subsidiecheck | Nederlandse Isolatiegroep</title>
-<meta name="description" content="Bereken in 1 minuut hoeveel ISDE-subsidie u kunt krijgen voor het isoleren van uw woning. Gratis en vrijblijvend, op basis van de ISDE 2026.">
+<meta name="description" content="Bereken in 1 minuut hoeveel ISDE-subsidie u kunt krijgen voor het isoleren van uw woning. Gratis en vrijblijvend, op basis van de actuele ISDE-bedragen van RVO.">
 <link rel="canonical" href="https://www.nederlandseisolatiegroep.nl/subsidiecheck">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nederlandse Isolatiegroep">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:title" content="Gratis subsidiecheck | Nederlandse Isolatiegroep">
-<meta property="og:description" content="Bereken in 1 minuut hoeveel ISDE-subsidie u kunt krijgen voor het isoleren van uw woning. Gratis en vrijblijvend, op basis van de ISDE 2026.">
+<meta property="og:description" content="Bereken in 1 minuut hoeveel ISDE-subsidie u kunt krijgen voor het isoleren van uw woning. Gratis en vrijblijvend, op basis van de actuele ISDE-bedragen van RVO.">
 <meta property="og:url" content="https://www.nederlandseisolatiegroep.nl/subsidiecheck">
 <meta property="og:image" content="https://www.nederlandseisolatiegroep.nl/img/og-nederlandseisolatiegroep.jpg">
 <meta property="og:image:width" content="1200">
@@ -147,7 +147,7 @@
       </div>
       <div class="nig-badge">
         <strong>Ontdek in 1 minuut uw subsidie op isolatie</strong>
-        <span>Gratis en vrijblijvend · gebaseerd op de ISDE 2026</span>
+        <span>Gratis en vrijblijvend · gebaseerd op de ISDE <span data-isde-jaar>2026</span></span>
       </div>
     </section>
 
@@ -250,7 +250,7 @@
       <a class="nig-btn is-ghost" href="tel:+31852501410">Bel 085 250 1410 (ma t/m vr 09:00–17:00)</a>
     </section>
 
-    <p class="nig-small">De indicatie is gebaseerd op de ISDE-bedragen 2026 van RVO en een gemiddeld oppervlak voor uw woningtype. Het definitieve bedrag hangt af van het werkelijke aantal m², het isolatiemateriaal en de voorwaarden van RVO. Aan deze indicatie kunnen geen rechten worden ontleend.</p>
+    <p class="nig-small">De indicatie is gebaseerd op de ISDE-bedragen <span data-isde-jaar>2026</span> van RVO en een gemiddeld oppervlak voor uw woningtype. Het definitieve bedrag hangt af van het werkelijke aantal m², het isolatiemateriaal en de voorwaarden van RVO. Aan deze indicatie kunnen geen rechten worden ontleend.</p>
   </main>
 </div>
 
@@ -268,13 +268,31 @@
     sheetKey: "nig-f031e435f236b060"
   };
 
-  /* ISDE 2026 (RVO), bedrag per m² bij één maatregel. Bij 2+ maatregelen x2. */
-  var RATES = {
-    spouw: {label:"Spouwmuurisolatie", rate:5.25, min:10, max:170},
-    dak:   {label:"Dakisolatie",       rate:16.25, min:20, max:200},
-    vloer: {label:"Vloerisolatie",     rate:5.50, min:20, max:130},
-    glas:  {label:"HR++ glas",         rate:25.00, min:3,  max:45}
+  /* ISDE (RVO), bedrag per m² bij één maatregel. Bij 2+ maatregelen x2.
+     Vanaf 1 januari 2027 (Nederlandse tijd) gelden vanzelf de bedragen van 2027.
+     Bronnen: rvo.nl "ISDE: wat wijzigt er vanaf 2027?" en Staatscourant 2026, 40906. */
+  var RATES_PER_JAAR = {
+    2026: {
+      spouw: {label:"Spouwmuurisolatie", rate:5.25, min:10, max:170},
+      dak:   {label:"Dakisolatie",       rate:16.25, min:20, max:200},
+      vloer: {label:"Vloerisolatie",     rate:5.50, min:20, max:130},
+      glas:  {label:"HR++ glas",         rate:25.00, min:3,  max:45}
+    },
+    2027: {
+      spouw: {label:"Spouwmuurisolatie", rate:6.00, min:10, max:170},
+      dak:   {label:"Dakisolatie",       rate:16.25, min:20, max:200},
+      vloer: {label:"Vloerisolatie",     rate:5.50, min:20, max:130},
+      glas:  {label:"HR++ glas",         rate:30.00, min:3,  max:45}
+    }
   };
+  var ISDE_JAAR = Date.now() >= Date.parse("2027-01-01T00:00:00+01:00") ? 2027 : 2026;
+  // Alleen op de testversie (vercel.app of lokaal): bekijk een ander jaar met ?jaar=2027.
+  if (/(^|\.)vercel\.app$|^localhost$/.test(location.hostname)) {
+    var testJaar = new URLSearchParams(location.search).get("jaar");
+    if (testJaar === "2026" || testJaar === "2027") ISDE_JAAR = Number(testJaar);
+  }
+  var RATES = RATES_PER_JAAR[ISDE_JAAR];
+  document.querySelectorAll("[data-isde-jaar]").forEach(function(el){ el.textContent = ISDE_JAAR; });
   /* Gemiddeld oppervlak (m²) per woningtype — voorzichtige schatting. */
   var AREA = {
     "tussenwoning":       {spouw:40,  dak:45, vloer:50, glas:12},
